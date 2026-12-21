@@ -1,0 +1,26 @@
+# Code owners for Tier 3 (high-risk) paths in an Angular front end.
+# TODO: replace placeholder addresses.
+
+*                                   tech-lead@example.com
+
+# Dependencies and build configuration
+/package.json                       tech-lead@example.com
+/package-lock.json                  tech-lead@example.com
+/angular.json                       tech-lead@example.com
+/tsconfig*.json                     tech-lead@example.com
+/src/environments/**                tech-lead@example.com
+
+# Login, guards and security-related code
+**/login/**                         verifier-1@example.com
+**/*.guard.ts                       verifier-1@example.com
+
+# Build, deploy, pipelines, agent settings
+/bitbucket-pipelines.yml            ai-platform@example.com tech-lead@example.com
+/.github/**                          ai-platform@example.com tech-lead@example.com
+/cicd/**                            ai-platform@example.com tech-lead@example.com
+/.claude/**                         ai-platform@example.com tech-lead@example.com
+/.bitbucket/**                      tech-lead@example.com
+
+# OpenSpec setup and living specs
+/openspec/config.yaml               tech-lead@example.com
+/openspec/specs/**                  spec-architect-1@example.com spec-architect-2@example.com

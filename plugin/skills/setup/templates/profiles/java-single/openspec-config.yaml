@@ -1,0 +1,7 @@
+# Add these blocks to openspec/config.yaml at the repo root. They are combined with the AIDD preset.
+
+context: |
+  Service: <service-name>. TODO: one sentence on what it does.
+  Consumers: TODO (other services, clients, customers).
+  Contracts that must stay stable: TODO (e.g. the outbound payload format customers parse).
+  Verify command: ./mvnw -B verify

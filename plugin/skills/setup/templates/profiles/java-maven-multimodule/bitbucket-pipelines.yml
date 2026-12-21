@@ -1,0 +1,42 @@
+# Bitbucket Pipelines for a Maven multi-module repo, with an optional Claude PR review.
+# Merge this into the repo's existing bitbucket-pipelines.yml rather than replacing it.
+# TODO: dependency resolution. If every dependency is on Maven Central this works as is.
+#       If the build needs a private repository, write ~/.m2/settings.xml with credentials from
+#       secured variables before mvn runs.
+
+image: maven:3.9-eclipse-temurin-17
+
+definitions:
+  steps:
+    - step: &build-and-test
+        name: Build and test all modules
+        caches:
+          - maven
+        script:
+          - mvn -B verify
+
+    - step: &claude-review
+        name: Claude PR review
+        image: node:22
+        clone:
+          depth: full
+        script:
+          - apt-get update -qq && apt-get install -y -qq jq > /dev/null
+          - npm install -g @anthropic-ai/claude-code
+          - bash ci/claude-pr-review.sh
+
+    - step: &openspec-validate
+        name: OpenSpec validation
+        image: node:22
+        script:
+          - npx -y @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
+          - npx -y @fission-ai/openspec@2.4.1 validate --archived --no-interactive
+
+pipelines:
+  pull-requests:
+    '**':
+      - parallel:
+          - step: *build-and-test
+          - step: *openspec-validate
+          # Review mode "ci" only (see INSTALL.md). In mode "local", run /aidd:review-pr before the PR instead.
+          # - step: *claude-review

@@ -1,0 +1,18 @@
+# Add these blocks to openspec/config.yaml at the repo root, after:
+#   openspec init --tools claude --scope project
+#   openspec preset add aidd <aidd repo URL>
+# They are combined with the AIDD preset's context and rules.
+
+context: |
+  Repo: <repo-name>, an Angular admin front end (TODO versions; do not upgrade as part of a change).
+  It calls the backend repo <backend-repo-name>, which owns the API contract and its specs.
+  Capabilities are named ui-<area>, for example ui-order-list.
+  Verify command: npx ng lint && npx ng test --watch=false --browsers=ChromeHeadless && npx ng build
+
+rules:
+  proposal:
+    - If the change needs new or changed backend endpoints or fields, name the backend change and ticket key, and do not restate the API.
+  specs:
+    - Describe what users see and do (screens, fields, actions, messages, navigation) and which backend calls are made, not components or services.
+  tasks:
+    - Each task names the screen or service it changes and its Jasmine spec.

@@ -1,0 +1,43 @@
+---
+name: update
+description: Update this repository's AIDD files to the installed plugin version. Refreshes the managed files (CLAUDE.md, ci/, PR template), merges settings, and optionally moves the OpenSpec preset to its latest commit, on a branch for review.
+disable-model-invocation: true
+---
+
+Update AIDD in this repository.
+
+The templates are in `../setup/templates/` relative to this SKILL.md.
+
+## 1. Compare versions
+
+1. Read `.aidd.json` in the repo (version, profile and review mode; no review mode means `local`). If it is missing, stop and suggest `/aidd:setup`.
+2. Read the plugin version from `../../.claude-plugin/plugin.json`. If the repo is already on it, say so and stop unless I ask to re-apply.
+3. The working tree must be clean. Create the branch `chore/aidd-update-<version>`.
+
+## 2. Refresh managed files
+
+Managed files belong to AIDD and are replaced with the template version: `CLAUDE.md`, `ci/review-prompt.md`, `docs/pull-request-template.md`, and in review mode `ci` also `ci/claude-pr-review.sh`.
+
+For each, show the difference. If the repo copy contains local edits that the template doesn't have, point them out: they belong in `AGENTS.md` instead. Then replace the file.
+
+## 3. Merge settings
+
+Merge `profiles/<profile>/settings.json` into `.claude/settings.json`: update our `extraKnownMarketplaces`, `enabledPlugins` and `env`, add new permission rules, and keep every rule the repo added itself. Show the result.
+
+Check the CI pipeline files against the profile's template for this host (`bitbucket-pipelines.yml` or `github-checks.yml`), for example a new OpenSpec version. Propose the changes; don't rewrite the repo's own steps.
+
+## 4. Don't touch
+
+`AGENTS.md` and module `AGENTS.md` files, `openspec/specs/`, `openspec/changes/`, `docs/architecture.md`, `docs/adr/`, `constitution.md`, `CODEOWNERS`. If a template for one of them changed in a way that matters, tell me what to add by hand.
+
+## 5. OpenSpec
+
+Ask whether to move the preset to its latest commit with `openspec preset update`. If yes, run it, then `openspec update` to refresh OpenSpec's own skills, and `openspec validate --all --strict`.
+
+## 6. Always validate
+
+Run `openspec validate --all --strict` and create and delete a throwaway change (`openspec new change aidd-update-check`, then remove its folder) to prove the preset still loads, even if you changed nothing yourself: the preset may have changed. If either fails, stop and report the error; don't fix the preset from this repo.
+
+## 7. Finish
+
+Update `.aidd.json` to the new version, commit as `chore: update AIDD to <version>`, summarise what changed, and ask me before pushing. Changes to `CLAUDE.md`, settings or the pipeline make it a **Tier 3** PR.

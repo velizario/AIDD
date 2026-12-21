@@ -1,0 +1,26 @@
+# AIDD checks for GitHub Actions: Maven multi-module repo. Copy to .github/workflows/aidd-checks.yml.
+name: AIDD checks
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17 # TODO: match the repo
+          cache: maven
+      - run: mvn -B verify
+  openspec-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx -y @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
+      - run: npx -y @fission-ai/openspec@2.4.1 validate --archived --no-interactive

@@ -1,0 +1,33 @@
+# Code owners for Tier 3 (high-risk) paths in a Maven multi-module repo.
+# GitHub reads it from .github/, Bitbucket Cloud from .bitbucket/. Rules lower in the file take precedence.
+# TODO: replace placeholder addresses; adjust module names (gateway-service, auth-service) to the repo.
+
+*                                       tech-lead@example.com
+
+# Database changelogs and migrations
+**/db/changelog/**                      verifier-1@example.com tech-lead@example.com
+**/db/migration/**                      verifier-1@example.com tech-lead@example.com
+
+# Configuration and security
+**/application-*.properties             tech-lead@example.com
+**/application-*.yml                    tech-lead@example.com
+**/security/**                          verifier-1@example.com verifier-2@example.com
+/auth-service/**                        verifier-1@example.com verifier-2@example.com
+/gateway-service/**                     verifier-1@example.com tech-lead@example.com
+
+# Dependencies (root and module poms)
+**/pom.xml                              tech-lead@example.com
+
+# Build, deploy, pipelines, agent settings
+/bitbucket-pipelines.yml                ai-platform@example.com tech-lead@example.com
+/.github/**                          ai-platform@example.com tech-lead@example.com
+/cicd/**                                ai-platform@example.com tech-lead@example.com
+/.claude/**                             ai-platform@example.com tech-lead@example.com
+/.bitbucket/**                          tech-lead@example.com
+
+# Platform principles and OpenSpec setup
+/constitution.md                        tech-lead@example.com
+/openspec/config.yaml                   tech-lead@example.com
+
+# Living specs (changed only by archiving an OpenSpec change)
+/openspec/specs/**                      spec-architect-1@example.com spec-architect-2@example.com

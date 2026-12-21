@@ -1,0 +1,33 @@
+<!--
+  Snippets to add to the service's pom.xml. Not a complete pom.
+  Check Maven Central for the latest versions before adding.
+-->
+
+<!-- 1. ArchUnit (inside <dependencies>) -->
+<dependency>
+    <groupId>com.tngtech.archunit</groupId>
+    <artifactId>archunit-junit5</artifactId>
+    <version>1.3.0</version> <!-- TODO: use the latest release -->
+    <scope>test</scope>
+</dependency>
+
+<!-- 2. Spotless formatting (inside <build><plugins>). Optional, but needed for the format hook.
+     Introduce it in a single formatting-only PR so it doesn't pollute feature diffs. -->
+<plugin>
+    <groupId>com.diffplug.spotless</groupId>
+    <artifactId>spotless-maven-plugin</artifactId>
+    <version>TODO-latest</version>
+    <configuration>
+        <java>
+            <palantirJavaFormat />
+            <removeUnusedImports />
+        </java>
+    </configuration>
+    <executions>
+        <execution>
+            <goals>
+                <goal>check</goal>
+            </goals>
+        </execution>
+    </executions>
+</plugin>

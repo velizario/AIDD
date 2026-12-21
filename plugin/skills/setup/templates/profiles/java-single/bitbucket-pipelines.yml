@@ -1,0 +1,56 @@
+# Bitbucket Pipelines for a single Java service, with an optional Claude PR review.
+# Merge this into the repo's existing bitbucket-pipelines.yml rather than replacing it.
+# TODO: match the Maven image to the service's Java version.
+
+image: maven:3.9-eclipse-temurin-21
+
+definitions:
+  steps:
+    - step: &build-and-test
+        name: Build, tests, ArchUnit and static checks
+        caches:
+          - maven
+        script:
+          - mvn -B verify
+
+    - step: &claude-review
+        name: Claude PR review
+        image: node:22
+        clone:
+          depth: full
+        script:
+          - apt-get update -qq && apt-get install -y -qq jq > /dev/null
+          - npm install -g @anthropic-ai/claude-code
+          - bash ci/claude-pr-review.sh
+
+    - step: &openspec-validate
+        name: OpenSpec validation
+        image: node:22
+        script:
+          # Pin the version the team uses; update it together with the preset.
+          - npx -y @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
+          - npx -y @fission-ai/openspec@2.4.1 validate --archived --no-interactive
+
+    # Optional: fail the build on breaking OpenAPI changes (enable once api/openapi.yaml exists).
+    # - step: &api-breaking-check
+    #     name: API breaking-change check
+    #     image: tufin/oasdiff:latest
+    #     clone:
+    #       depth: full
+    #     script:
+    #       - git fetch --no-tags origin "$BITBUCKET_PR_DESTINATION_BRANCH"
+    #       - git show "origin/${BITBUCKET_PR_DESTINATION_BRANCH}:api/openapi.yaml" > /tmp/base.yaml
+    #       - oasdiff breaking /tmp/base.yaml api/openapi.yaml --fail-on ERR
+
+pipelines:
+  pull-requests:
+    '**':
+      - parallel:
+          - step: *build-and-test
+          - step: *openspec-validate
+          # Review mode "ci" only (see INSTALL.md). In mode "local", run /aidd:review-pr before the PR instead.
+          # - step: *claude-review
+
+  branches:
+    main:
+      - step: *build-and-test

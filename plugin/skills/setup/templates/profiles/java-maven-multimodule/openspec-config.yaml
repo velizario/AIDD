@@ -1,0 +1,19 @@
+# Add these blocks to openspec/config.yaml at the repo root, after:
+#   openspec init --tools claude --scope project
+#   openspec preset add aidd <aidd repo URL>
+# They are combined with the AIDD preset's context and rules (tested: both apply).
+# Write only what an agent cannot work out by reading the code.
+
+context: |
+  Repo: <repo-name>, a Maven multi-module repo with one Spring Boot service per module (Java 17).
+  Capabilities are named <service>-<area>, for example orders-checkout. One change may cover several services.
+  Verify command: mvn -B verify at the repo root.
+  TODO: consumers that must not break (for example a frontend repo, mobile apps, partners).
+
+rules:
+  proposal:
+    - Name every module the change touches. A change to a shared module lists every service that uses it.
+  design:
+    - For calls between services (Feign, REST, messages), state what happens when the other service is slow or down.
+  tasks:
+    - Group tasks by module where possible, so each task can be verified with mvn -B -pl <module> -am verify.

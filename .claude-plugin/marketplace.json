@@ -1,0 +1,26 @@
+{
+  "name": "aidd",
+  "owner": {
+    "name": "velizario"
+  },
+  "metadata": {
+    "description": "Plugins for AIDD. Superpowers is pinned to a reviewed commit; change the pin only after re-testing the routing in CLAUDE.md."
+  },
+  "plugins": [
+    {
+      "name": "aidd",
+      "source": "./plugin",
+      "description": "AIDD skills and repo setup."
+    },
+    {
+      "name": "superpowers",
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers",
+        "ref": "v7.0.2",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "description": "Superpowers v7.0.2 (MIT, by Jesse Vincent), pinned for AIDD. Used for test-first, debugging, verification and subagent execution; planning stays in OpenSpec."
+    }
+  ]
+}

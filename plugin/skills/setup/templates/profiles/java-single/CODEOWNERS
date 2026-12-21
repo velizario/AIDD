@@ -1,0 +1,30 @@
+# Code owners for Tier 3 (high-risk) paths.
+# GitHub reads it from .github/, Bitbucket Cloud from .bitbucket/. Rules lower in the file take precedence.
+# To REQUIRE their approval, also set branch restrictions and merge checks (see INSTALL.md).
+#
+# TODO: replace the placeholder addresses with real users, emails or teams.
+
+# Default owner for anything not matched below
+*                                   tech-lead@example.com
+
+# API and message contracts
+/api/**                             verifier-1@example.com verifier-2@example.com
+
+# Database migrations
+**/db/migration/**                  verifier-1@example.com tech-lead@example.com
+
+# Security configuration
+**/security/**                      verifier-1@example.com verifier-2@example.com
+
+# Pipelines, agent settings and ownership rules
+/bitbucket-pipelines.yml            ai-platform@example.com tech-lead@example.com
+/.github/**                          ai-platform@example.com tech-lead@example.com
+/.claude/**                         ai-platform@example.com tech-lead@example.com
+/.bitbucket/**                      tech-lead@example.com
+
+# Platform principles and OpenSpec setup
+/constitution.md                    tech-lead@example.com
+/openspec/config.yaml               tech-lead@example.com
+
+# Living specs: how the service behaves (changed only by archiving an OpenSpec change)
+/openspec/specs/**                  spec-architect-1@example.com spec-architect-2@example.com
