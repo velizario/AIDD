@@ -22,6 +22,7 @@ Repo-specific instructions never go in managed files; they go in `AGENTS.md`.
 | `java-single` | A single Java / Spring Boot service with the Maven wrapper | `./mvnw -B verify` |
 | `java-maven-multimodule` | A Maven multi-module repo, one Spring Boot service per module | `mvn -B verify` |
 | `angular` | An Angular front end | `npx ng lint && npx ng test --watch=false --browsers=ChromeHeadless && npx ng build` |
+| `node-web` | A Node, React or Next.js app in TypeScript | `npm run verify` (lint, type check, tests, build) |
 
 Each profile holds: `AGENTS.md` (owned by the repo after setup), `settings.json` (becomes `.claude/settings.json`), `github-checks.yml` and `bitbucket-pipelines.yml` (the one for your host is used), `CODEOWNERS` (goes in `.github/` or `.bitbucket/`) and `openspec-config.yaml` (blocks added to `openspec/config.yaml`, combined with the preset's).
 

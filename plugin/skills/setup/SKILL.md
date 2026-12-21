@@ -1,7 +1,7 @@
 ---
 name: setup
-description: Install AIDD in the current repository from a stack profile (java-single, java-maven-multimodule or angular). Writes the repo's agent files, settings, pipeline steps and OpenSpec setup on a branch, for review as a pull request.
-argument-hint: "[java-single | java-maven-multimodule | angular]"
+description: Install AIDD in the current repository from a stack profile (java-single, java-maven-multimodule, angular or node-web). Writes the repo's agent files, settings, pipeline steps and OpenSpec setup on a branch, for review as a pull request.
+argument-hint: "[java-single | java-maven-multimodule | angular | node-web]"
 disable-model-invocation: true
 ---
 
@@ -11,9 +11,9 @@ The templates are in the `templates/` folder next to this SKILL.md: `templates/c
 
 ## 1. Check before you start
 
-1. **Readiness gate.** Ask me whether this repo's readiness scorecard has been signed off by the AI Delivery Lead and the tech lead (three blockers met). If not, stop: offer `/aidd:readiness-check` instead.
-2. **Profile.** If no profile was given, look at the repo (single `pom.xml` with `mvnw`; root `pom.xml` with `<modules>`; `angular.json`) and suggest one. Wait for my OK.
-3. **Clean start.** The working tree must be clean. Create the branch `chore/aidd-setup` from the default branch.
+1. **Readiness gate.** Ask me whether the three readiness blockers are met and signed off by whoever is responsible for this repo: it builds with one command, tests run on every PR, and the test status is known. If not, stop: offer `/aidd:readiness-check` instead. **New project** (branch `chore/new-project` with `docs/product/brief.md`): run the verify command instead of asking. If it passes, continue. Tests on every PR come with this setup, so tell me the pull request must not be merged before its first pipeline run is green.
+2. **Profile.** If no profile was given, look at the repo (single `pom.xml` with `mvnw`; root `pom.xml` with `<modules>`; `angular.json`; `package.json` without `angular.json`) and suggest one. Wait for my OK.
+3. **Clean start.** The working tree must be clean. Create the branch `chore/aidd-setup` from the default branch. In a new project, stay on `chore/new-project`.
 4. **Host.** Find out where the repo is hosted (remote URL, existing `.github/` or `bitbucket-pipelines.yml`): GitHub or Bitbucket. Other hosts: install everything except the pipeline files and say so.
 5. **Review mode.** Ask me which one: `local` (default) or `ci`. In `local`, no Claude runs in the pipeline: developers run `/aidd:review-pr` with their own Claude login before they open a PR. In `ci`, the pipeline also reviews each PR and needs a Claude credential as a secret.
 6. **Organisation overlay.** Ask whether there is an overlay folder (a local path). It holds the organisation's own versions of any of: `constitution.md`, `openspec-context.yaml`, `CODEOWNERS`, `AGENTS-extra.md`. Where one exists, it wins over the template.

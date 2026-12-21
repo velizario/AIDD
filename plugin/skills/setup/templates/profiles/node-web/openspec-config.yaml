@@ -1,0 +1,13 @@
+# Add these blocks to openspec/config.yaml at the repo root. They are combined with the AIDD preset.
+
+context: |
+  Repo: <repo-name>, a TypeScript web app (TODO framework, database).
+  Capabilities are named by area, for example event-search or registrations.
+  Verify command: npm run verify
+
+rules:
+  specs:
+    - Describe what users see and do, and what is stored or sent. For every action say which roles may do it, with a scenario where another role is refused.
+  design:
+    - List the personal data the change stores or shows, why it is needed, and who can see it.
+    - For a database change, say whether existing data needs migrating and how to roll back.

@@ -1,0 +1,16 @@
+# Code owners for Tier 3 (high-risk) paths in a Node web app.
+# GitHub reads it from .github/, Bitbucket Cloud from .bitbucket/. Rules lower in the file take precedence.
+# TODO: replace placeholder addresses. For a one-person project this file is optional.
+
+*                                   tech-lead@example.com
+
+/package.json                       tech-lead@example.com
+/package-lock.json                  tech-lead@example.com
+**/migrations/**                    tech-lead@example.com
+**/auth/**                          tech-lead@example.com
+/bitbucket-pipelines.yml            tech-lead@example.com
+/.github/**                         tech-lead@example.com
+/.claude/**                         tech-lead@example.com
+/constitution.md                    tech-lead@example.com
+/openspec/config.yaml               tech-lead@example.com
+/openspec/specs/**                  tech-lead@example.com

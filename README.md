@@ -8,11 +8,12 @@ AIDD combines three things:
 - **[Superpowers](https://github.com/obra/superpowers)** controls *how* the agent works: test-first, root-cause debugging, verification, subagents for large changes.
 - **AIDD** adds the work paths, the rules for which tool owns which phase, guardrails, review and setup.
 
-It is independent of organisation and product. It supports GitHub and Bitbucket, any issue tracker, and has profiles for Java and Angular repos.
+It is independent of organisation and product. It supports GitHub and Bitbucket, any issue tracker, and has profiles for Java, Angular and Node (React, Next.js) repos.
 
 ## Work paths
 
 ```
+New project:                /aidd:new-project <idea> → brief → tech stack → roadmap → skeleton → /aidd:setup
 Feature / contract change:  /openspec-propose ABC-123 <description> → review → /openspec-apply-change → PR → approval → /openspec-archive-change → merge
 Small bug:                  /aidd:quick-fix ABC-123
 Refactor / optimisation:    /aidd:refactor ABC-123 <description> → review → /openspec-apply-change → PR → archive

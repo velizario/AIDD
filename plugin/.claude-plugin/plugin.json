@@ -1,7 +1,7 @@
 {
   "name": "aidd",
-  "version": "0.4.0",
-  "description": "AIDD: an AI-driven development framework for Claude Code. Work paths (bug, refactor, spec baseline), review, readiness check, and setup and update of repos. Works with OpenSpec and Superpowers.",
+  "version": "0.5.0",
+  "description": "AIDD: an AI-driven development framework for Claude Code. Work paths (new project, bug, refactor, spec baseline), review, readiness check, and setup and update of repos. Works with OpenSpec and Superpowers.",
   "author": {
     "name": "velizario"
   },

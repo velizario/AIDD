@@ -20,9 +20,11 @@ claude plugin install superpowers@aidd
 
 Optional, to turn OpenSpec's usage statistics off: `openspec config set telemetry.enabled false`. Repos set up with AIDD turn telemetry off for both tools inside Claude Code.
 
-**Check:** start `claude` and type `/aidd:`. Seven skills are offered: `setup`, `update`, `readiness-check`, `quick-fix`, `refactor`, `spec-baseline`, `review-pr`.
+**Check:** start `claude` and type `/aidd:`. Eight skills are offered: `new-project`, `setup`, `update`, `readiness-check`, `quick-fix`, `refactor`, `spec-baseline`, `review-pr`.
 
 ## 2. Repository
+
+**Starting from nothing?** Run `/aidd:new-project <idea>` in the empty repo first. It ends by asking you to run step 2 below, and replaces step 1.
 
 1. **Readiness first.** Run `/aidd:readiness-check` (read-only). Three things must be true before agents work in a repo: it builds with one command, tests run on every PR, and every test passes or is quarantined with a ticket.
 2. **Run `/aidd:setup <profile>`** in a clean working tree.
@@ -32,6 +34,7 @@ Optional, to turn OpenSpec's usage statistics off: `openspec config set telemetr
    | `java-single` | One Spring Boot service with the Maven wrapper |
    | `java-maven-multimodule` | Several services in one Maven repo |
    | `angular` | An Angular front end |
+   | `node-web` | A Node, React or Next.js app |
 
    It asks for the review mode (section 3) and an optional organisation overlay (see the README), works on its own branch and never pushes without asking.
 3. **Correct the drafts:** `AGENTS.md`, the `context` in `openspec/config.yaml`, the reviewers in `CODEOWNERS`.

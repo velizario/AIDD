@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 (2026-12-21)
+
+- New path for new projects, `/aidd:new-project`: product brainstorm (with Superpowers), brief, tech stack decision, roadmap, principles and a minimal runnable skeleton, approved phase by phase.
+- New profile `node-web` for Node, React and Next.js.
+- Behaviour that doesn't exist yet no longer triggers the baseline recommendation.
+- `setup` accepts a new project when its verify command passes.
+
 ## 0.4.0 (2026-12-21)
 
 First public version. Independent of organisation, product, issue tracker and code host.

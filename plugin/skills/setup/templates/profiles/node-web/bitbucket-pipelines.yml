@@ -1,0 +1,39 @@
+# Bitbucket Pipelines for a Node web app, with an optional Claude PR review.
+# Merge this into the repo's existing bitbucket-pipelines.yml rather than replacing it.
+
+definitions:
+  steps:
+    - step: &lint-test-build
+        name: Lint, unit tests and build
+        image: node:22 # TODO: match the repo
+        caches:
+          - node
+        script:
+          - npm ci --no-audit --no-fund
+          - npm run verify
+
+    - step: &claude-review
+        name: Claude PR review
+        image: node:22
+        clone:
+          depth: full
+        script:
+          - apt-get update -qq && apt-get install -y -qq jq > /dev/null
+          - npm install -g @anthropic-ai/claude-code
+          - bash ci/claude-pr-review.sh
+
+    - step: &openspec-validate
+        name: OpenSpec validation
+        image: node:22
+        script:
+          - npx -y @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
+          - npx -y @fission-ai/openspec@2.4.1 validate --archived --no-interactive
+
+pipelines:
+  pull-requests:
+    '**':
+      - parallel:
+          - step: *lint-test-build
+          - step: *openspec-validate
+          # Review mode "ci" only (see INSTALL.md). In mode "local", run /aidd:review-pr before the PR instead.
+          # - step: *claude-review

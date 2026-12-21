@@ -17,6 +17,7 @@ This repo uses **AIDD**: OpenSpec decides *what* to build and keeps the record; 
 |---|---|
 | Feature, contract change, or a change touching 3+ files | `/openspec-propose <TICKET> <short description>` → a person reviews the proposal → `/openspec-apply-change` → PR → `/openspec-archive-change` after approval |
 | Thinking through an idea before proposing | `/openspec-explore` |
+| Changing what the product is for, or its roadmap (new projects) | Update `docs/product/`, with a person's approval, before proposing |
 | Small bug fix in one or two files, no contract change | `/aidd:quick-fix <TICKET>` |
 | Refactor or optimisation that callers can't see | `/aidd:refactor <TICKET> <short description>` |
 | Capture how existing code behaves, before changing it | `/aidd:spec-baseline plan`, then `/aidd:spec-baseline <capability>` |
@@ -40,7 +41,7 @@ This repo uses **AIDD**: OpenSpec decides *what* to build and keeps the record; 
 
 ### Before you start
 
-- **Baseline first.** If the code a change touches has no living spec in `openspec/specs/`, say so before planning, and recommend `/aidd:spec-baseline` for that area. Continue without it only if the user explicitly agrees (bugs through `/aidd:quick-fix` are the exception).
+- **Baseline first.** If the code a change touches has no living spec in `openspec/specs/`, say so before planning, and recommend `/aidd:spec-baseline` for that area. Continue without it only if the user explicitly agrees (bugs through `/aidd:quick-fix` are the exception). Behaviour that doesn't exist yet needs no baseline: its first spec comes from the change that adds it.
 - **No ticket:** use `NOKEY` wherever a ticket key goes (branch names, commit messages).
 - **Branch from `main`**, not from another unmerged change, unless the user asks.
 

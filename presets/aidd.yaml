@@ -16,7 +16,8 @@ context: |
 rules:
   proposal:
     - Start with a "Ticket" line giving the ticket key (for example ABC-123). Write "none" only when there is no ticket.
-    - If a capability this change touches has no living spec in openspec/specs/ (and the change is not a baseline), say so under Impact and recommend baselining it first with the aidd:spec-baseline skill. Continue only if the user agrees.
+    - If the change touches existing behaviour that has no living spec in openspec/specs/ (and the change is not a baseline), say so under Impact and recommend baselining it first with the aidd:spec-baseline skill. Continue only if the user agrees. Behaviour that does not exist yet needs no baseline.
+    - If docs/product/ exists, name the roadmap slice this change delivers, and keep to the brief. Anything the brief puts later or out of scope is an open question.
     - Add a "Type" line - feature, bug, refactor, optimisation or baseline. Removing or renaming anything callers can see is a feature-type contract change, never a refactor.
     - For a refactor or optimisation, state that behaviour visible to callers does not change. For an optimisation, add a Target section - what is measured, the target, how it is measured, and the current value.
     - Add a "Risk tier" line (1, 2 or 3) with a one-line reason. Tier 3 is any contract change, auth or security, database migration, billing or customer data, anything constitution.md marks as high risk, CI/CD or infrastructure. Tier 2 is new or changed business logic inside one service. Tier 1 is everything smaller.
