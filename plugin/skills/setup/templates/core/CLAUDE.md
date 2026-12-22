@@ -22,7 +22,9 @@ This repo uses **AIDD**: OpenSpec decides *what* to build and keeps the record; 
 | Refactor or optimisation that callers can't see | `/aidd:refactor <TICKET> <short description>` |
 | Capture how existing code behaves, before changing it | `/aidd:spec-baseline plan`, then `/aidd:spec-baseline <capability>` |
 | Removing or renaming anything callers can see (endpoint, field, message), including duplicate endpoint versions | `/openspec-propose`: it's a contract change, Tier 3 |
+| Production is broken now | `/aidd:hotfix`: a person runs it and decides every step |
 | Review before opening a PR | `/aidd:review-pr` |
+| Checking specs, stale work and dependencies | `/aidd:health` |
 
 ### Who owns what
 

@@ -1,0 +1,52 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: npm install -g @anthropic-ai/claude-code @fission-ai/openspec@2.4.1
+      - run: python scripts/check.py
+      - run: shellcheck install.sh plugin/hooks/version-notice.sh plugin/skills/setup/templates/core/ci/claude-pr-review.sh
+
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      AIDD_SOURCE: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Install, then check, then install again (macOS and Linux)
+        if: runner.os != 'Windows'
+        run: bash install.sh --yes && bash install.sh --check && bash install.sh --yes
+      - name: Install, then check, then install again (Windows PowerShell 5.1)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -Yes || exit /b 1
+          powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -Check || exit /b 1
+          powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -Yes || exit /b 1
+      - name: Version notice (Git Bash on Windows)
+        shell: bash
+        run: |
+          mkdir repo-old && echo '{ "version": "0.1.0", "profile": "node-web" }' > repo-old/.aidd.json
+          CLAUDE_PROJECT_DIR="$PWD/repo-old" CLAUDE_PLUGIN_ROOT="$PWD/plugin" bash plugin/hooks/version-notice.sh | grep "/aidd:update"

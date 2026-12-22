@@ -9,15 +9,28 @@ Install AIDD in this repository with profile: $ARGUMENTS
 
 The templates are in the `templates/` folder next to this SKILL.md: `templates/core/` for every repo and `templates/profiles/<profile>/` for the stack. `templates/README.md` explains the profiles. Read it first.
 
-## 1. Check before you start
+## 1. Look first, then ask once
 
-1. **Readiness gate.** Ask me whether the three readiness blockers are met and signed off by whoever is responsible for this repo: it builds with one command, tests run on every PR, and the test status is known. If not, stop: offer `/aidd:readiness-check` instead. **New project** (branch `chore/new-project` with `docs/product/brief.md`): run the verify command instead of asking. If it passes, continue. Tests on every PR come with this setup, so tell me the pull request must not be merged before its first pipeline run is green.
-2. **Profile.** If no profile was given, look at the repo (single `pom.xml` with `mvnw`; root `pom.xml` with `<modules>`; `angular.json`; `package.json` without `angular.json`) and suggest one. Wait for my OK.
-3. **Clean start.** The working tree must be clean. Create the branch `chore/aidd-setup` from the default branch. In a new project, stay on `chore/new-project`.
-4. **Host.** Find out where the repo is hosted (remote URL, existing `.github/` or `bitbucket-pipelines.yml`): GitHub or Bitbucket. Other hosts: install everything except the pipeline files and say so.
-5. **Review mode.** Ask me which one: `local` (default) or `ci`. In `local`, no Claude runs in the pipeline: developers run `/aidd:review-pr` with their own Claude login before they open a PR. In `ci`, the pipeline also reviews each PR and needs a Claude credential as a secret.
-6. **Organisation overlay.** Ask whether there is an overlay folder (a local path). It holds the organisation's own versions of any of: `constitution.md`, `openspec-context.yaml`, `CODEOWNERS`, `AGENTS-extra.md`. Where one exists, it wins over the template.
-7. **Existing files.** List every file the setup would create or change, and mark the ones that already exist.
+Find out as much as you can yourself. Do not ask me about anything you can detect.
+
+| Find out | How | Default if unclear |
+|---|---|---|
+| Profile | The argument; otherwise `pom.xml` with `mvnw`; root `pom.xml` with `<modules>`; `angular.json`; `package.json` without `angular.json` | Ask |
+| Code host | Remote URL, `.github/`, `bitbucket-pipelines.yml` | Other host: install everything except pipeline files, and say so |
+| Default branch | `git remote show origin` or local branches | `main` |
+| Tools | `openspec --version` equals `openspec` in `../../versions.json` | Stop and ask me to run the AIDD installer |
+| Clean start | `git status` | Stop if there are uncommitted changes |
+| Existing files | Every file this setup would create or change | |
+| Risky scripts | Scripts in `package.json`, Makefiles and shell scripts that deploy, publish, migrate, delete data or change a hosted service | |
+| Readiness | Try the verify command; look for a pipeline step that tests every pull request; note failing or skipped tests | |
+
+Then show **one plan** and wait for my approval of it as a whole:
+
+1. Profile, host, default branch, and the branch you will work on: `chore/aidd-setup` from the default branch (in a new project, stay on `chore/new-project`).
+2. **Readiness:** what you found for each of the three blockers: builds with one command, tests run on every PR, known test status. If one isn't met, recommend stopping and fixing it first. Continue only if the person responsible for the repo explicitly accepts the gap; record that in the PR. In a new project, a passing verify command is enough, because this setup adds the tests on every PR.
+3. **Review mode:** `local` unless I choose `ci`. In `local`, developers run `/aidd:review-pr` with their own Claude login; no Claude runs in the pipeline. `ci` reviews every PR in the pipeline and needs a Claude credential stored as a secret.
+4. **Organisation overlay:** none unless I give a folder. It may hold `constitution.md`, `openspec-context.yaml`, `CODEOWNERS` and `AGENTS-extra.md`, which win over the templates.
+5. Files to create, files to merge, and scripts that will always ask first.
 
 ## 2. Write the files
 
@@ -44,7 +57,7 @@ Copy `profiles/java-single/extras/` only if I ask for ArchUnit.
 
 ## 3. Set up OpenSpec
 
-1. Check `openspec --version` matches the version in the pipeline template (`@fission-ai/openspec@...`). If not, tell me and stop.
+1. The OpenSpec version was checked in step 1.
 2. `openspec init --tools claude --scope project --profile core --no-animation`. It also creates `.agents/skills/` and `.claude/skills/openspec*`; both are expected and are committed with the setup.
 3. `openspec preset add aidd https://github.com/velizario/AIDD.git`. If the team uses its own fork, use that URL here and in `.claude/settings.json`. This pins the preset to a commit in `openspec/config.yaml`.
 4. Add the `context` and `rules` blocks from `profiles/<profile>/openspec-config.yaml` to `openspec/config.yaml`. If the overlay has `openspec-context.yaml`, add its `context` lines and `rules` to the same blocks (YAML keys must stay unique).
@@ -63,4 +76,5 @@ Run the verify command from `AGENTS.md` once and report the result; in a multi-m
 1. Write `.aidd.json` at the repo root: `{ "version": "<plugin version from plugin.json>", "profile": "<profile>", "review": "local" or "ci" }`.
 2. Commit as `chore: install AIDD <version> (<profile>)`.
 3. Summarise: files created, files merged, TODOs left, and that this PR is **Tier 3** (it changes `.claude/`, pipelines and code owners). Ask me before pushing.
-4. Remind me of the one-time steps on the code host in `INSTALL.md`: branch protection, and in review mode `ci` the secrets for the Claude review.
+4. **Branch protection.** On GitHub, if `gh` is installed and signed in, offer to switch it on after the first pipeline run, so the check names exist. Show the exact settings first: pull request required, the AIDD checks must pass, no force pushes, and one approval if more than one person works on the repo. Apply them only with my explicit approval. Private repos on some plans don't support this; say so if it fails. On other hosts, or without `gh`, list the steps for me.
+5. In review mode `ci`, tell me which secret to add and where (`INSTALL.md`, section 3). Never ask me to paste it here.

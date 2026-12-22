@@ -1,46 +1,60 @@
 # Installing AIDD
 
-Two levels: each developer machine once, then each repo once.
-
-## 1. Developer machine
-
-| Tool | Needed |
+| Who | Steps |
 |---|---|
-| Claude Code | Current version, signed in |
-| Git | On Windows: Git for Windows. Claude Code runs shell commands in its Git Bash. |
-| OpenSpec | Exactly **2.4.1**: `npm install -g @fission-ai/openspec@2.4.1` (Node 22.12+), or the standalone build without Node |
+| First person in a repo | Run the installer → `/aidd:setup` → open the pull request |
+| Teammate joining later | Run the installer → open the repo in Claude Code and trust the folder |
+| Starting from nothing | Run the installer → `/aidd:new-project <idea>` in an empty repo |
 
-`claude plugin list` must not show Superpowers from another marketplace; uninstall that copy first.
+## 1. Your machine
+
+You need Claude Code (signed in), Git (on Windows: Git for Windows) and Node 22.12 or newer.
+
+**Windows (PowerShell)**
 
 ```
+irm https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.6.0/install.ps1 | iex
+```
+
+**macOS and Linux**
+
+```
+curl -fsSL https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.6.0/install.sh | bash
+```
+
+It installs OpenSpec in the version AIDD needs and turns its usage statistics off, adds the AIDD and pinned Superpowers plugins, offers to remove a second copy of Superpowers, and shows what passed. It changes nothing else. Then **restart Claude Code**.
+
+**Read it first?** These commands run a script from the internet. To look before you run it, download `install.ps1` or `install.sh` from the same address, read it, and run it from the folder. `-Check` (Windows) or `--check` only checks. On Windows you may need `powershell -ExecutionPolicy Bypass -File .\install.ps1`.
+
+**By hand** (if scripts are blocked):
+
+```
+npm install -g @fission-ai/openspec@2.4.1
+openspec config set telemetry.enabled false
 claude plugin marketplace add velizario/AIDD
 claude plugin install aidd@aidd
 claude plugin install superpowers@aidd
 ```
 
-Optional, to turn OpenSpec's usage statistics off: `openspec config set telemetry.enabled false`. Repos set up with AIDD turn telemetry off for both tools inside Claude Code.
+**Check:** `/aidd:doctor` in Claude Code.
 
-**Check:** start `claude` and type `/aidd:`. Eight skills are offered: `new-project`, `setup`, `update`, `readiness-check`, `quick-fix`, `refactor`, `spec-baseline`, `review-pr`.
+## 2. A repo
 
-## 2. Repository
+Run `/aidd:setup` in a clean working tree. It finds out the stack, the code host and whether the repo is ready for agents, shows one plan, and starts after you approve it. It works on its own branch and never pushes without asking.
 
-**Starting from nothing?** Run `/aidd:new-project <idea>` in the empty repo first. It ends by asking you to run step 2 below, and replaces step 1.
+| Profile | For |
+|---|---|
+| `java-single` | One Spring Boot service with the Maven wrapper |
+| `java-maven-multimodule` | Several services in one Maven repo |
+| `angular` | An Angular front end |
+| `node-web` | A Node, React or Next.js app |
 
-1. **Readiness first.** Run `/aidd:readiness-check` (read-only). Three things must be true before agents work in a repo: it builds with one command, tests run on every PR, and every test passes or is quarantined with a ticket.
-2. **Run `/aidd:setup <profile>`** in a clean working tree.
+Afterwards:
 
-   | Profile | For |
-   |---|---|
-   | `java-single` | One Spring Boot service with the Maven wrapper |
-   | `java-maven-multimodule` | Several services in one Maven repo |
-   | `angular` | An Angular front end |
-   | `node-web` | A Node, React or Next.js app |
-
-   It asks for the review mode (section 3) and an optional organisation overlay (see the README), works on its own branch and never pushes without asking.
-3. **Correct the drafts:** `AGENTS.md`, the `context` in `openspec/config.yaml`, the reviewers in `CODEOWNERS`.
-4. **Restart Claude Code** in the repo and trust the folder. The repo's plugin and `env` settings apply only after that.
-5. **Protect the main branch** on your code host: no direct pushes, passing checks, at least one approval.
-6. **Open the pull request.** It changes agent settings and pipelines, so review it as high risk (Tier 3).
+1. Correct the drafts: `AGENTS.md`, the `context` in `openspec/config.yaml`, the reviewers in `CODEOWNERS`.
+2. Restart Claude Code in the repo and trust the folder. The repo's settings apply only after that.
+3. Open the pull request. It changes agent settings and pipelines, so review it as high risk (Tier 3).
+4. Protect the main branch: pull request and passing checks required, no direct pushes. `/aidd:setup` can do this on GitHub.
 
 ## 3. Review mode: where Claude runs
 
@@ -73,10 +87,10 @@ Optional on both: `CLAUDE_REVIEW_MODEL`, `CLAUDE_REVIEW_MAX_USD` (default 3), `R
 
 ## Updating
 
-- **Machine:** `claude plugin marketplace update aidd`, `claude plugin update aidd@aidd`, restart Claude Code.
-- **Repo:** run `/aidd:update` and merge its pull request.
-- **Superpowers:** pinned in `.claude-plugin/marketplace.json`. Change `ref` and `sha` together, after testing.
-- **OpenSpec:** upgrade every machine and the version in the pipeline files together, then run `openspec update` in each repo.
+1. **Machine:** run the installer again and restart Claude Code. For a newer release, use the command from the current `README.md`.
+2. **Each repo:** `/aidd:update`, then merge its pull request.
+
+When a repo and your plugin have different versions, Claude Code shows one line when it starts, saying which side to update.
 
 ## Removing
 
@@ -85,8 +99,11 @@ Optional on both: `CLAUDE_REVIEW_MODEL`, `CLAUDE_REVIEW_MAX_USD` (default 3), `R
 
 ## Troubleshooting
 
+Run `/aidd:doctor` first.
+
 | Problem | Cause and fix |
 |---|---|
+| OpenSpec isn't found after installing | Open a new terminal. |
 | `/aidd:` shows no skills | Update Claude Code and restart it. |
 | Plugins or `env` settings from the repo aren't applied | The folder isn't trusted yet. Restart Claude Code there and accept the prompt. |
 | `superpowers@synced` is "not loaded" | Expected: the pinned copy has the same name and wins. |

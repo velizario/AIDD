@@ -18,22 +18,31 @@ Feature / contract change:  /openspec-propose ABC-123 <description> → review �
 Small bug:                  /aidd:quick-fix ABC-123
 Refactor / optimisation:    /aidd:refactor ABC-123 <description> → review → /openspec-apply-change → PR → archive
 Spec baseline:              /aidd:spec-baseline plan (once), then /aidd:spec-baseline <capability>
+Production is broken:       /aidd:hotfix <what is broken> → restore → smallest fix → follow-up
 Local review:               /aidd:review-pr
+Monthly check of a repo:    /aidd:health
+Check the installation:     /aidd:doctor
 ```
 
 Without a ticket, use `NOKEY`.
 
 ## Install
 
-See **[INSTALL.md](INSTALL.md)**. In short:
+Windows (PowerShell):
 
 ```
-claude plugin marketplace add velizario/AIDD
-claude plugin install aidd@aidd
-claude plugin install superpowers@aidd
+irm https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.6.0/install.ps1 | iex
 ```
 
-Then, in a repo that passes `/aidd:readiness-check`, run `/aidd:setup <profile>`.
+macOS and Linux:
+
+```
+curl -fsSL https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.6.0/install.sh | bash
+```
+
+Then restart Claude Code and run `/aidd:setup` in a repo, or `/aidd:new-project` in an empty one. Details, reading the script first and the manual way: **[INSTALL.md](INSTALL.md)**.
+
+New to a team? Start with the **[team guide](docs/team-guide/README.md)**: risk tiers, definition of ready, usage policy, incidents, metrics and roles.
 
 ## Adapting it to an organisation
 
@@ -53,12 +62,17 @@ Nothing organisation-specific belongs in this repository. Keep it in an **overla
 plugin/skills/                    the skills
 plugin/skills/setup/templates/    core files and stack profiles for repos
 presets/aidd.yaml                 the OpenSpec preset
+plugin/versions.json              the OpenSpec and Superpowers versions everything must match
+docs/team-guide/                  how a team works with AIDD
+install.ps1, install.sh           machine installers
+scripts/check.py                  checks of this repo, also run by its pipeline
 ```
 
 ## Releasing
 
-1. Bump `version` in `plugin/.claude-plugin/plugin.json` and add a `CHANGELOG.md` entry.
-2. `claude plugin validate .` and `claude plugin validate ./plugin` pass.
-3. The preset loads in OpenSpec: in a test repo linked to it, `openspec new change release-check` succeeds. A file that parses as YAML is not enough: a rule containing `: ` becomes a mapping and OpenSpec rejects the preset.
-4. One change goes through propose and apply in a test repo.
-5. `claude plugin tag ./plugin --push`.
+1. Bump `version` in `plugin/.claude-plugin/plugin.json`, the version in the install command in `INSTALL.md` and `README.md`, and add a `CHANGELOG.md` entry.
+2. `python scripts/check.py` passes (needs PyYAML, Claude Code and OpenSpec). The pipeline runs it on every push, and tests both installers on Linux and Windows.
+3. One change goes through propose and apply in a test repo. The checks can't tell whether an agent follows the rules.
+4. When the pipeline is green: `claude plugin tag ./plugin --push`. The install command uses this tag.
+
+Changing the OpenSpec or Superpowers version: change `plugin/versions.json`, then fix what `scripts/check.py` reports.

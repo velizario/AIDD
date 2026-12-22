@@ -18,8 +18,16 @@
   },
   "permissions": {
     "allow": [
-      "Bash(./mvnw *)",
-      "Bash(mvn *)",
+      "Bash(./mvnw *verify*)",
+      "Bash(./mvnw *test*)",
+      "Bash(./mvnw *compile*)",
+      "Bash(./mvnw *package*)",
+      "Bash(./mvnw *dependency:tree*)",
+      "Bash(mvn *verify*)",
+      "Bash(mvn *test*)",
+      "Bash(mvn *compile*)",
+      "Bash(mvn *package*)",
+      "Bash(mvn *dependency:tree*)",
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)",
@@ -36,7 +44,17 @@
       "Bash(git push *)",
       "Bash(aws *)",
       "Bash(curl *)",
-      "Bash(docker *)"
+      "Bash(docker *)",
+      "Bash(./mvnw *deploy*)",
+      "Bash(./mvnw *release*)",
+      "Bash(./mvnw *exec:*)",
+      "Bash(./mvnw *liquibase:*)",
+      "Bash(./mvnw *flyway:*)",
+      "Bash(mvn *deploy*)",
+      "Bash(mvn *release*)",
+      "Bash(mvn *exec:*)",
+      "Bash(mvn *liquibase:*)",
+      "Bash(mvn *flyway:*)"
     ],
     "deny": [
       "Bash(git push --force *)",

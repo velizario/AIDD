@@ -12,4 +12,4 @@ Draft the AIDD readiness scorecard for this repository. **Do not change any file
    - **B3 Known test status:** list the test files per module. In a multi-module Maven repo run the build with `-fae` (fail at end), otherwise Maven stops at the first failing module and the others never run. If you ran the build, report passing and failing tests per module. List any disabled or skipped tests and whether they name a reason and a ticket.
 3. Score each item 0, 1 or 2 with a one-line note: secrets kept out of the repo, coverage of core flows, integration tests, clear layers, consistent patterns, contracts documented, docs for newcomers, logging and metrics, supported toolchain, lint or static checks in CI.
    - For secrets: name the file and key only. **Never print a secret's value.**
-4. Print the scorecard (blockers, scores, a suggested improvement list) and say clearly whether the three blockers are met. The AI Delivery Lead and the tech lead decide; you only draft.
+4. Print the scorecard (blockers, scores, a suggested improvement list) and say clearly whether the three blockers are met. The people responsible for the repo decide; you only draft.

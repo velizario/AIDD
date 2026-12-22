@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0 (2026-12-22)
+
+- **One-command installers** for Windows (`install.ps1`) and macOS/Linux (`install.sh`). Running them again updates.
+- Java profiles: Maven deploy, release and database goals now ask first. Before this, every `mvn` command was allowed.
+- `/aidd:doctor` checks an installation and suggests fixes.
+- `/aidd:setup` detects the stack, host and readiness, and asks for one approval of one plan. It can switch on GitHub branch protection.
+- A one-line notice when a repo and the plugin have different versions.
+- `/aidd:hotfix` for urgent production problems, with a mandatory follow-up.
+- `/aidd:health`: outdated specs, stale work, skipped tests, dependencies and delivery measures.
+- **Team guide:** working loop, definition of ready, risk tiers, readiness gate, usage policy, incidents, metrics, roles.
+- `plugin/versions.json` is the single source for the OpenSpec and Superpowers versions.
+- AIDD checks itself: `scripts/check.py`, run by its own pipeline with both installers on Linux and Windows.
+
 ## 0.5.1 (2026-12-22)
 
 - `node-web` and `angular`: agents may run only named, harmless npm scripts without asking. Deploy, publish, migrate and reset scripts always ask. Before this, `npm run *` was allowed, including a deploy script.

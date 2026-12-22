@@ -1,0 +1,13 @@
+{
+  "description": "One-line notice when a repo's AIDD files and the installed plugin have different versions.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/version-notice.sh\"", "shell": "bash", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

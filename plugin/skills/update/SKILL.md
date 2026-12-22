@@ -24,7 +24,7 @@ For each, show the difference. If the repo copy contains local edits that the te
 
 Merge `profiles/<profile>/settings.json` into `.claude/settings.json`: update our `extraKnownMarketplaces`, `enabledPlugins` and `env`, add new permission rules, and keep every rule the repo added itself. Show the result.
 
-Check the CI pipeline files against the profile's template for this host (`bitbucket-pipelines.yml` or `github-checks.yml`), for example a new OpenSpec version. Propose the changes; don't rewrite the repo's own steps.
+Check the CI pipeline files against the profile's template for this host (`bitbucket-pipelines.yml` or `github-checks.yml`), especially the OpenSpec version, which must equal `openspec` in `../../versions.json`. Propose the changes; don't rewrite the repo's own steps.
 
 ## 4. Don't touch
 
