@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 Start a new project from: $ARGUMENTS
 
-This path ends where the normal AIDD paths begin: a repo that builds, has a passing test, and has a list of features ready for `/openspec-propose`. **You need my approval after every phase.** Never combine two phases in one approval.
+This path ends where the normal AIDD paths begin: a repo that builds, has a passing test, and has a list of features ready for `/openspec-propose`. **You need my approval after every phase.** Never combine two phases in one approval. If a later phase shows that an approved decision must change (a version, a tool, the scope), stop, say why, and get my OK before you change the document.
 
 If the argument is a file, read it. Notes and earlier suggestions are input, not decisions: only what is marked as decided is decided.
 
@@ -65,6 +65,7 @@ The smallest application on the chosen stack that proves the setup works. **No p
 - The framework's official starter, with versions pinned by a lockfile.
 - One page or endpoint that answers, and one automated test that checks it.
 - **One verify command** that runs lint, type check, tests and build. For Node projects: `npm run verify`.
+- How tests that need the database will run, locally and in the pipeline, if the principles or the first slice require such tests.
 - The database connection only if the first slice needs it, with a local way to run it and an `.env.example`. No real secrets, and `.env*` in `.gitignore` (except the example).
 - A README with prerequisites, how to run it, and the verify command.
 

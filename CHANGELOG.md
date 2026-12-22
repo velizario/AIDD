@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 (2026-12-22)
+
+- `node-web` and `angular`: agents may run only named, harmless npm scripts without asking. Deploy, publish, migrate and reset scripts always ask. Before this, `npm run *` was allowed, including a deploy script.
+- `setup` checks the repo's own scripts against the permission rules.
+- `new-project`: changing an approved decision needs approval; the skeleton says how database tests run.
+
 ## 0.5.0 (2026-12-21)
 
 - New path for new projects, `/aidd:new-project`: product brainstorm (with Superpowers), brief, tech stack decision, roadmap, principles and a minimal runnable skeleton, approved phase by phase.

@@ -66,6 +66,7 @@ openspec/changes/   proposed changes in progress
 - Never change migrations already applied, authentication, CI pipeline files, `.claude/`, `CODEOWNERS` or `openspec/config.yaml` unless the task explicitly says so. These are Tier 3 changes.
 - Never edit `openspec/specs/` by hand.
 - Never commit secrets or real personal data, including in tests and seed data.
+- Never deploy, change hosted settings or secrets, or touch a hosted database unless the user asks for exactly that. Deployment belongs in the pipeline, not on a developer's machine.
 - Never push to `main`.
 
 ## Known pitfalls

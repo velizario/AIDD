@@ -32,7 +32,7 @@ Never overwrite an existing file silently: for files that already exist, show th
 | `docs/pull-request-template.md` | `core/docs/pull-request-template.md` | Managed. |
 | `docs/architecture.md`, `docs/adr/0000-adr-template.md` | `core/docs/` | Only if missing. Owned by the repo afterwards. |
 | `AGENTS.md` | `profiles/<profile>/AGENTS.md`, plus the overlay's `AGENTS-extra.md` appended | Owned by the repo. See step 4. |
-| `.claude/settings.json` | `profiles/<profile>/settings.json` | Merge with any existing file: add our `extraKnownMarketplaces`, `enabledPlugins`, `env` and permission rules; keep the repo's own rules. |
+| `.claude/settings.json` | `profiles/<profile>/settings.json` | Merge with any existing file: add our `extraKnownMarketplaces`, `enabledPlugins`, `env` and permission rules; keep the repo's own rules. Then read the repo's scripts (`package.json`, Makefile, shell scripts): any that deploys, publishes, deletes data or changes a hosted service must be in `ask` or `deny`, never covered by an `allow` rule. |
 | `.claude/hooks/format-java.sh` | `profiles/java-single/hooks/` | java-single only. |
 | `.github/CODEOWNERS` or `.bitbucket/CODEOWNERS` | overlay, otherwise `profiles/<profile>/CODEOWNERS` | Only if missing; otherwise show what to add. Placeholder reviewers stay TODO. |
 | Bitbucket: `bitbucket-pipelines.yml` | `profiles/<profile>/bitbucket-pipelines.yml` | Merge: keep every existing step and trigger, add our pull-request steps. In review mode `ci`, enable the commented `claude-review` step. Show me the merged file before writing it. |
