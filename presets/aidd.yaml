@@ -28,6 +28,7 @@ rules:
     - Describe behaviour visible at the service boundary (REST, messages, stored data, metrics and alerts), not internal classes.
     - In a baseline change, describe what the code does today, not what it should do. Leave out behaviour that looks wrong and list it in the proposal under "Left out of the spec".
     - Where they apply, include scenarios for invalid input, duplicate messages and downstream failures.
+    - For every form or flow with several steps in a user interface, say what happens on Back, reload, a lost connection, sending twice and leaving halfway, or why a case does not apply. Skip this rule when the change has no user interface.
   design:
     - Name the existing classes and patterns the change builds on, and follow them unless an ADR in docs/adr says otherwise.
     - If approaches were compared while exploring, list them with what each trades off, which one the user chose and why. Mark choices the user did not make as proposed.

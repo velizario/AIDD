@@ -21,6 +21,7 @@ nvm use
 npm ci                                                        # install exactly what package-lock.json says
 npx ng lint && npx ng test --watch=false --browsers=ChromeHeadless && npx ng build   # VERIFY COMMAND
 npx ng test --watch=false --browsers=ChromeHeadless           # unit tests only
+# TODO: the command for one test file, and for browser tests one with a short time limit, used while it is expected to fail
 openspec validate --all --strict                              # check specs and in-progress changes
 ```
 

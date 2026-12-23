@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.1 (2026-12-23)
+
+Less waiting while building, and fewer gaps in specs, from measuring a real change.
+
+- **Proving a test:** seeing it fail first is the proof. Breaking working code on purpose is for access, personal data, deleting, money, or a test never seen failing; at most five trials per task.
+- **Tests that are expected to fail** run alone, with a short time limit. `AGENTS.md` has a place for the command; add it by hand in existing repos.
+- **Specs** for a form or flow with several steps cover Back, reload, a lost connection, sending twice and leaving halfway.
+
 ## 0.7.0 (2026-12-23)
 
 A clear owner for every step, and fixes from the first real `/aidd:setup`. (0.6.1 was never released; its changes are here.)

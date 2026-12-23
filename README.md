@@ -31,13 +31,13 @@ Without a ticket, use `NOKEY`.
 Windows (PowerShell):
 
 ```
-irm https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.7.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.7.1/install.ps1 | iex
 ```
 
 macOS and Linux:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.7.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.7.1/install.sh | bash
 ```
 
 Then restart Claude Code and run `/aidd:setup` in a repo, or `/aidd:new-project` in an empty one. Details, reading the script first and the manual way: **[INSTALL.md](INSTALL.md)**.
