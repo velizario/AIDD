@@ -49,7 +49,7 @@ Tell me the change is ready for review: someone who knows this area reads the sp
 When I say go, use `/openspec-apply-change`. For a baseline:
 - **Do not change production code.** If a test can't pass without a code change, the spec is wrong: fix the spec, or move that behaviour to "Left out".
 - Tests pass against today's code from the start; there is no failing-test step. Make each test assert on observable results (status, body, stored data, messages sent), not just that nothing threw.
-- Follow the test approach in `AGENTS.md`. Invoke **superpowers:verification-before-completion** with the Skill tool before saying it's done. Commit each task when its tests pass.
+- Follow the test approach in `AGENTS.md` and "Building" in `CLAUDE.md`.
 
 ### 6. Finish
-Run `/aidd:review-pr`, open the PR, and after approval run `/openspec-archive-change` as the last commit. Set the capability's status to `archived` in the plan.
+The final review is part of `/openspec-apply-change`. Ask me before pushing, open the PR, and after approval run `/openspec-archive-change` as the last commit. Set the capability's status to `archived` in the plan.

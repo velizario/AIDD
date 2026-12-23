@@ -11,6 +11,7 @@ Expected versions are in `../../versions.json`, and the plugin's own version in 
 
 | Check | How | Fix |
 |---|---|---|
+| Newest release | `git ls-remote --tags https://github.com/velizario/AIDD.git "aidd--v*"` against the plugin version | Run the AIDD installer, restart Claude Code |
 | OpenSpec version | `openspec --version` equals `openspec` in `versions.json` | Run the AIDD installer again |
 | Superpowers | `claude plugin list --json` shows `superpowers@aidd` in the expected version, enabled | Run the installer again |
 | No second Superpowers | No other `superpowers@...` except `@synced`, which is ignored | `claude plugin uninstall <id>` |
@@ -24,7 +25,8 @@ Expected versions are in `../../versions.json`, and the plugin's own version in 
 | Folder trusted | `echo $OPENSPEC_TELEMETRY $SUPERPOWERS_DISABLE_TELEMETRY` prints `0 1` | Restart Claude Code here and accept the trust prompt |
 | Settings | `.claude/settings.json` is valid JSON, enables both plugins, and points at the marketplace the plugin came from | `/aidd:update` |
 | Deploy scripts | No `allow` rule covers a script that deploys, publishes, migrates or deletes | Move it to `ask` |
-| Preset loads | `openspec validate --all --strict`, and the preset in `openspec/config.yaml` has a pinned commit | `openspec preset update`, with my approval |
+| Preset loads | `openspec validate --all --strict` | Report the error |
+| Rules match the version | The `sha` under `presets` in `openspec/config.yaml` is the commit of the tag `aidd--v<version in .aidd.json>` | `/aidd:update` |
 | Pipeline version | The OpenSpec version in the pipeline files equals `versions.json` | `/aidd:update` |
 | Managed files unchanged | `CLAUDE.md`, `ci/`, the PR template against `../setup/templates/core/` | Move local edits to `AGENTS.md` |
 

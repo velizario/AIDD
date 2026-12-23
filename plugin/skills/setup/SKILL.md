@@ -19,6 +19,7 @@ Find out as much as you can yourself. Do not ask me about anything you can detec
 | Code host | Remote URL, `.github/`, `bitbucket-pipelines.yml` | Other host: install everything except pipeline files, and say so |
 | Default branch | `git remote show origin` or local branches | `main` |
 | Tools | `openspec --version` equals `openspec` in `../../versions.json` | Stop and ask me to run the AIDD installer |
+| Newest release | `git ls-remote --tags https://github.com/velizario/AIDD.git "aidd--v*"`, compared with `version` in `../../.claude-plugin/plugin.json` | If the plugin is older, stop and ask me to run the AIDD installer and restart Claude Code. If the lookup fails, continue and say so |
 | Clean start | `git status` | Stop if there are uncommitted changes |
 | Existing files | Every file this setup would create or change | |
 | Risky scripts | Scripts in `package.json`, Makefiles and shell scripts that deploy, publish, migrate, delete data or change a hosted service | |
@@ -43,6 +44,7 @@ Never overwrite an existing file silently: for files that already exist, show th
 | `ci/review-prompt.md` | `core/ci/` | Managed. Used by `/aidd:review-pr` in both review modes. |
 | `ci/claude-pr-review.sh` | `core/ci/` | Managed. Review mode `ci` only. |
 | `docs/pull-request-template.md` | `core/docs/pull-request-template.md` | Managed. |
+| GitHub: `.github/pull_request_template.md` | the same file | Managed. If the repo already has its own, show the difference and ask. On Bitbucket, tell me to paste the text into the repository settings. |
 | `docs/architecture.md`, `docs/adr/0000-adr-template.md` | `core/docs/` | Only if missing. Owned by the repo afterwards. |
 | `AGENTS.md` | `profiles/<profile>/AGENTS.md`, plus the overlay's `AGENTS-extra.md` appended | Owned by the repo. See step 4. |
 | `.claude/settings.json` | `profiles/<profile>/settings.json` | Merge with any existing file: add our `extraKnownMarketplaces`, `enabledPlugins`, `env` and permission rules; keep the repo's own rules. Then read the repo's scripts (`package.json`, Makefile, shell scripts): any that deploys, publishes, deletes data or changes a hosted service must be in `ask` or `deny`, never covered by an `allow` rule. |
@@ -59,7 +61,8 @@ Copy `profiles/java-single/extras/` only if I ask for ArchUnit.
 
 1. The OpenSpec version was checked in step 1.
 2. `openspec init --tools claude --scope project --profile core --no-animation`. It also creates `.agents/skills/` and `.claude/skills/openspec*`; both are expected and are committed with the setup.
-3. `openspec preset add aidd https://github.com/velizario/AIDD.git`. If the team uses its own fork, use that URL here and in `.claude/settings.json`. This pins the preset to a commit in `openspec/config.yaml`.
+3. `openspec preset add aidd https://github.com/velizario/AIDD.git`. If the team uses its own fork, use that URL here and in `.claude/settings.json`.
+   **Pin the rules to the plugin's release.** OpenSpec always links the newest commit, which may belong to another version than your plugin. Look up the release commit with `git ls-remote <repo URL> "refs/tags/aidd--v<plugin version>*"`: use the hash on the line ending in `^{}`, or the only line if there is just one. Set it as `sha` under `presets` in `openspec/config.yaml`, all 40 characters. If the tag doesn't exist, keep the linked commit and tell me that the rules are not pinned to a release.
 4. Add the `context` and `rules` blocks from `profiles/<profile>/openspec-config.yaml` to `openspec/config.yaml`. If the overlay has `openspec-context.yaml`, add its `context` lines and `rules` to the same blocks (YAML keys must stay unique).
 5. `openspec validate --all --strict` must pass.
 

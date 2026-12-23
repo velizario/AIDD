@@ -79,6 +79,7 @@ for p in TEMPLATES.glob("profiles/*/settings.json"):
             fail(f"{rel(p)}: allow rule is too broad: {rule}")
     for needed in ("Bash(git push --force *)", "Bash(git push origin main *)", "Read(.env)"):
         if needed not in perm["deny"]: fail(f"{rel(p)}: missing deny rule {needed}")
+    if p.parent.name == "node-web" and "Read(.dev.vars*)" not in perm["deny"]: fail(f"{rel(p)}: missing deny rule for .dev.vars")
     if "Bash(git push *)" not in perm["ask"]: fail(f"{rel(p)}: git push must ask")
 
 print("Profiles are complete and documented")
@@ -87,6 +88,30 @@ for d in sorted((TEMPLATES / "profiles").iterdir()):
         if not (d / f).exists(): fail(f"profile {d.name}: {f} is missing")
     for doc in (ROOT / "INSTALL.md", TEMPLATES / "README.md", SKILLS / "setup/SKILL.md"):
         if d.name not in text(doc): fail(f"{rel(doc)} does not mention profile {d.name}")
+
+print("Every skill of both libraries has an owner")
+claude_md = text(TEMPLATES / "core/CLAUDE.md")
+assigned = claude_md.split("### Skills", 1)[-1]
+source = market["superpowers"]["source"]
+sp = Path(tempfile.mkdtemp())
+run(["git", "init", "-q"], sp)
+url = source.get("url") or f"https://github.com/{source['repo']}.git"
+code, out = run(["git", "fetch", "-q", "--depth", "1", url, source["sha"]], sp)
+if code or run(["git", "checkout", "-q", "FETCH_HEAD"], sp)[0]: fail(f"can't fetch Superpowers {source['sha'][:7]}: {out.strip()[-200:]}")
+else:
+    theirs = {p.parent.name for p in sp.glob("skills/*/SKILL.md")}
+    listed = set(re.findall(r"`superpowers:([a-z-]+)`", assigned))
+    for s in sorted(theirs - listed): fail(f"CLAUDE.md does not say what happens with superpowers:{s}")
+    for p in [*files(".md", ".yaml")]:
+        if p.name == "CHANGELOG.md": continue
+        for s in sorted(set(re.findall(r"superpowers:([a-z][a-z-]*[a-z])", text(p))) - theirs): fail(f"{rel(p)}: Superpowers has no skill {s}")
+    # The task format our preset asks for must stay readable for the subagent skill's own script.
+    run(["git", "init", "-q", "work"], sp)
+    (sp / "work/tasks.md").write_text("# Tasks\n\n## 1. Data\n\n### Task 1.1: Store it\n\n- [ ] 1.1 First\n\n### Task 1.2: Read it\n\n- [ ] 1.2 Second\n", encoding="utf-8")
+    code, out = run(["bash", str(sp / "skills/subagent-driven-development/scripts/task-brief"), "tasks.md", "1.2", "brief.md"], sp / "work")
+    brief = text(sp / "work/brief.md") if (sp / "work/brief.md").exists() else ""
+    if code or "1.2 Second" not in brief or "1.1 First" in brief: fail(f"Superpowers can't read our task format: {out.strip()[-200:]}")
+shutil.rmtree(sp, ignore_errors=True)
 
 print("Links between documents")
 for p in files(".md"):
@@ -108,6 +133,9 @@ else:
                  ["openspec", "preset", "add", "aidd", str(ROOT)]):
         code, out = run(args, tmp)
         if code: fail(f"{' '.join(args[:3])}: {out.strip()[-300:]}")
+    for p in sorted(tmp.glob(".claude/skills/*/SKILL.md")):
+        if f"`{p.parent.name}`" not in assigned: fail(f"CLAUDE.md does not say what happens with {p.parent.name}")
+    if not list(tmp.glob(".claude/skills/openspec*/SKILL.md")): fail("OpenSpec installed no skills to check")
     config = tmp / "openspec/config.yaml"
     base = text(config) if config.exists() else ""
     for d in sorted((TEMPLATES / "profiles").iterdir()):
@@ -117,6 +145,8 @@ else:
         if code: fail(f"profile {d.name}: {out.strip()[-300:]}"); continue
         code, out = run(["openspec", "instructions", "proposal", "--change", change], tmp)
         if code or "Ticket" not in out: fail(f"profile {d.name}: preset rules don't reach the proposal instructions")
+        code, out = run(["openspec", "instructions", "tasks", "--change", change], tmp)
+        if "### Task 1.1:" not in out: fail(f"profile {d.name}: the task format doesn't reach the tasks instructions")
         shutil.rmtree(tmp / "openspec/changes" / change, ignore_errors=True)
     shutil.rmtree(tmp, ignore_errors=True)
 

@@ -5,7 +5,7 @@ AI-driven development for teams that use Claude Code. Agents write the code; peo
 AIDD combines three things:
 
 - **[OpenSpec](https://github.com/Fission-AI/OpenSpec)** decides *what* to build and keeps the record: proposals and living specs.
-- **[Superpowers](https://github.com/obra/superpowers)** controls *how* the agent works: test-first, root-cause debugging, verification, subagents for large changes.
+- **[Superpowers](https://github.com/obra/superpowers)** controls *how* the agent works: brainstorming before larger features, test-first, root-cause debugging, verification, subagents for large changes.
 - **AIDD** adds the work paths, the rules for which tool owns which phase, guardrails, review and setup.
 
 It is independent of organisation and product. It supports GitHub and Bitbucket, any issue tracker, and has profiles for Java, Angular and Node (React, Next.js) repos.
@@ -14,7 +14,7 @@ It is independent of organisation and product. It supports GitHub and Bitbucket,
 
 ```
 New project:                /aidd:new-project <idea> → brief → tech stack → roadmap → skeleton → /aidd:setup
-Feature / contract change:  /openspec-propose ABC-123 <description> → review → /openspec-apply-change → PR → approval → /openspec-archive-change → merge
+Feature / contract change:  /openspec-explore (Tier 3 or open choices) → /openspec-propose ABC-123 <description> → review → /openspec-apply-change → PR → approval → /openspec-archive-change → merge
 Small bug:                  /aidd:quick-fix ABC-123
 Refactor / optimisation:    /aidd:refactor ABC-123 <description> → review → /openspec-apply-change → PR → archive
 Spec baseline:              /aidd:spec-baseline plan (once), then /aidd:spec-baseline <capability>
@@ -31,13 +31,13 @@ Without a ticket, use `NOKEY`.
 Windows (PowerShell):
 
 ```
-irm https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.6.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.7.0/install.ps1 | iex
 ```
 
 macOS and Linux:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.6.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.7.0/install.sh | bash
 ```
 
 Then restart Claude Code and run `/aidd:setup` in a repo, or `/aidd:new-project` in an empty one. Details, reading the script first and the manual way: **[INSTALL.md](INSTALL.md)**.

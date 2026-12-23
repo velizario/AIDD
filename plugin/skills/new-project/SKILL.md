@@ -75,4 +75,4 @@ Say what you will install before you install it. Then invoke **superpowers:verif
 
 1. Summarise what was decided and what is still open.
 2. Tell me to run `/aidd:setup <profile>` next, on this same branch (`node-web` for Node, React and Next.js; if no profile fits, say so).
-3. After that, the first slice starts with `/openspec-propose NOKEY <first slice>`.
+3. After that, the first slice starts with `/openspec-propose NOKEY <first slice>`, or with `/openspec-explore` if design choices are open or it is Tier 3.

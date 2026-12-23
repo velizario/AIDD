@@ -13,13 +13,13 @@ You need Claude Code (signed in), Git (on Windows: Git for Windows) and Node 22.
 **Windows (PowerShell)**
 
 ```
-irm https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.6.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.7.0/install.ps1 | iex
 ```
 
 **macOS and Linux**
 
 ```
-curl -fsSL https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.6.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.7.0/install.sh | bash
 ```
 
 It installs OpenSpec in the version AIDD needs and turns its usage statistics off, adds the AIDD and pinned Superpowers plugins, offers to remove a second copy of Superpowers, and shows what passed. It changes nothing else. Then **restart Claude Code**.
@@ -90,7 +90,7 @@ Optional on both: `CLAUDE_REVIEW_MODEL`, `CLAUDE_REVIEW_MAX_USD` (default 3), `R
 1. **Machine:** run the installer again and restart Claude Code. For a newer release, use the command from the current `README.md`.
 2. **Each repo:** `/aidd:update`, then merge its pull request.
 
-When a repo and your plugin have different versions, Claude Code shows one line when it starts, saying which side to update.
+In a repo with AIDD, Claude Code shows one line when it starts if a newer release exists, or if the repo and your plugin have different versions. It looks up the list of releases on GitHub at most once a day; set `AIDD_NO_UPDATE_CHECK=1` to switch that off.
 
 ## Removing
 

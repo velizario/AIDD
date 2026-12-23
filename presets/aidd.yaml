@@ -30,10 +30,12 @@ rules:
     - Where they apply, include scenarios for invalid input, duplicate messages and downstream failures.
   design:
     - Name the existing classes and patterns the change builds on, and follow them unless an ADR in docs/adr says otherwise.
+    - If approaches were compared while exploring, list them with what each trades off, which one the user chose and why. Mark choices the user did not make as proposed.
     - Plan tests only with test frameworks and libraries the repo already has (see Testing rules in AGENTS.md). A new test dependency is a decision for the user, listed as an open question.
     - For message handling, state how idempotency, retries and dead-lettering work.
     - For Tier 3 changes, include a rollback plan.
   tasks:
+    - 'Put a heading above every tracked task, with the same number and a short name: "### Task 1.1: Store the new details", then the checkbox line "- [ ] 1.1 ...". One checkbox per heading. OpenSpec tracks the checkbox; the subagent skill reads the heading.'
     - Each implementation task first adds a failing test for the scenario it covers, and names that scenario. The test must run and fail because the behaviour is missing, by a failed assertion or by an exception the missing behaviour causes. A compile error or a broken test setup is not a valid failure (add the minimum signatures first so it compiles). A test that already passes is not a failing-test task and is named as what it is (for example a regression check).
     - End every task with an explicit commit step that names the commit message, starting with the ticket key or NOKEY.
     - In baseline and refactor changes, tests pin today's behaviour and must pass before any production change.
@@ -42,24 +44,15 @@ rules:
     - Do not add tasks an agent cannot do, such as manual checks against a shared environment. List them in the proposal under "Manual checks before merge" so they end up in the pull request checklist.
     - One task is one commit. Commit messages start with the ticket key, or NOKEY when there is no ticket.
 
+# OpenSpec treats this guidance as optional advice, so the binding rules are in CLAUDE.md. Don't repeat them here.
 operations:
   apply:
     guidance:
-      - Work on a feature/<TICKET>-<name> or bugfix/<TICKET>-<name> branch (NOKEY when there is no ticket), taken from main and never on main or master. Commit each task when its tests pass.
-      - Never weaken, skip or delete an existing test to make the build pass. Stop and ask instead.
-      - If a spec turns out to be wrong or incomplete, stop and agree the spec change with the user before changing behaviour.
-      - Do not touch api/, database migrations, security configuration, CI pipeline files, .claude/ or CODEOWNERS unless a task requires it.
-      - In a baseline change, never change production code. In a refactor or optimisation change, never change what an existing test asserts, and stop if callers would see a difference.
-      - tasks.md is the plan. Do not create a separate plan (for example with the Superpowers writing-plans skill) and do not write to docs/superpowers/.
-      - Invoke superpowers:test-driven-development with the Skill tool before the first task and follow it for every task, starting from the scenario the task names. Write only the production code the current task's failing test needs. Invoke superpowers:systematic-debugging when a test fails unexpectedly.
-      - Invoke superpowers:verification-before-completion before ticking the first task, and apply it again before every later tick and before saying the change is done. Tick a task only when every condition in its text has been checked and is true. Per task run the tests that cover it; run the full verify command once after the last task.
-      - A task is blocked when its own work is finished but one of its checks fails only because of failures that already exist on main. Prove it by running the same command on a clean checkout of main (a temporary git worktree) and comparing failing tests by name and failing modules. Leave a blocked task unticked and add an indented line under it starting with BLOCKED that gives the command, the failing modules, the number of failing tests, the main commit compared with, and the ticket for the failures or NOKEY. Commit that note. Any failure that is not on main is yours to fix, never a block.
-      - When only blocked tasks remain, the implementation is finished even though the list is not complete. Carry out the verify-and-review lifecycle action yourself at that point, because OpenSpec only starts it when every task is ticked. Then report the change as finished with blocked tasks and list them.
-      - Commit each task on its own as soon as its tests pass, before starting the next task. Never combine several tasks in one commit.
-      - When tasks.md has 8 or more tasks, or the change is a refactor, invoke superpowers:subagent-driven-development with tasks.md and the delta specs as the plan. Its spec review checks the work against the OpenSpec scenarios.
+      - The binding rules for building are in CLAUDE.md under "Building" and "Decide or ask". Read them again before the first task, also after the conversation was compacted.
+      - When only blocked tasks remain, OpenSpec does not start the verify-and-review lifecycle action. Carry it out yourself.
   archive:
     guidance:
-      - Archive as the last commit on the feature branch, after the pull request is approved and before it is merged, so openspec/specs/ on the main branch always matches the code there.
+      - Archive as the last commit on the feature branch, after the pull request is approved and before it is merged.
       - An open task may be archived only if it carries a BLOCKED note and the pull request reviewer accepted it. Leave it unticked in the archive. Any other open task stops the archive.
 
 lifecycle:
@@ -69,6 +62,12 @@ lifecycle:
       instructions: |
         If the request names a ticket key (like ABC-123) and a issue tracker tool is available, read the ticket, its comments and linked issues, and use them as the source for the proposal. If no such tool is available, ask the user to paste the ticket text.
         Check the ticket against the Definition of Ready: a clear outcome, testable acceptance criteria, the affected services and a risk tier. Bugs also need reproduction steps or a monitoring link, and expected versus actual behaviour. Put anything missing in the proposal as open questions.
+    check-design-agreed:
+      title: Check that the design is agreed
+      instructions: |
+        Applies only to a feature or a contract change. Skip it for bugs, refactors, optimisations and baselines.
+        If the change is Tier 3 or has open design choices (more than one sensible way, and the user would notice the difference or it is costly to change later), the user must have approved a design in this conversation, normally through /openspec-explore. An approved design in the ticket or another document the user points to also counts.
+        If there is none, stop before writing any file, say what is still open, and recommend /openspec-explore first. Continue without it only if the user explicitly says so, and then note that in the proposal.
     link-in-ticket:
       title: Link the proposal in the ticket
       instructions: |
@@ -76,10 +75,13 @@ lifecycle:
     verify-and-review:
       title: Verify the build and review the change
       instructions: |
-        Invoke superpowers:verification-before-completion with the Skill tool. Run the verify command from AGENTS.md and fix every failure that is not already on main, and show the result rather than describing it. List failures that also exist on main as blocked. Then invoke the aidd:review-pr skill with the Skill tool to review the branch (it follows ci/review-prompt.md) against the target branch, and report the findings and the suggested risk tier. Fix blocking findings before telling the user the work is done.
+        Invoke superpowers:verification-before-completion with the Skill tool. Run the verify command from AGENTS.md and fix every failure that is not already on main, and show the result rather than describing it. List failures that also exist on main as blocked. Record the decisions made while building as CLAUDE.md says and commit them. Then invoke the aidd:review-pr skill with the Skill tool against the target branch; it is the only final review. Fix blocking findings test first, run the verify command again and have only the fixes reviewed once more. Then report what is left, the suggested risk tier and the decisions you made, and ask before pushing.
   triggers:
     - on: change.create.before
       action: read-ticket
+      mode: auto
+    - on: change.create.before
+      action: check-design-agreed
       mode: auto
     - on: change.create.completed
       action: link-in-ticket

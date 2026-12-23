@@ -44,6 +44,6 @@ Invoke **superpowers:test-driven-development** with the Skill tool. The new test
 Invoke **superpowers:verification-before-completion** with the Skill tool: show the test and build results, don't just describe them.
 
 - If `openspec/specs/` describes this behaviour and the fix makes the description more precise, tell me; don't edit the spec yourself.
-- Write the PR description from `docs/pull-request-template.md`, filling in the "Light-path spec" section with step 2.
+- Write the PR description from `docs/pull-request-template.md`, filling in the "Light-path spec" section with step 3.
 - Invoke the `aidd:review-pr` skill and fix blocking findings.
 - Ask me before pushing.

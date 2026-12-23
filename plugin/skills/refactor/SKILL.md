@@ -38,15 +38,13 @@ Run `openspec validate <name> --strict` and fix any errors. Then stop and wait f
 
 ## 4. Do the work
 
-When I say go, use `/openspec-apply-change`. Invoke **superpowers:subagent-driven-development** with the Skill tool for this change, with `tasks.md` as the plan.
+When I say go, use `/openspec-apply-change` and follow "Building" in `CLAUDE.md`, with **superpowers:subagent-driven-development** whatever the number of tasks.
 
 - Never change what an existing test asserts. Updating a test only because code moved (imports, class names) is fine; say so in the commit message.
 - If a test fails after a step, the step changed behaviour. Invoke **superpowers:systematic-debugging**, then fix or undo the step. Don't adjust the test.
 - If you find you must change something callers can see, stop and tell me.
-- Before saying it's done, invoke **superpowers:verification-before-completion** with the Skill tool.
-- Commit each step as its own commit when its tests pass.
 
 ## 5. Finish
 
 - Write the PR description from `docs/pull-request-template.md`, including the refactor evidence: tests before and after (all green, none weakened) and, for an optimisation, the measurement table against the target.
-- Run `/aidd:review-pr`, open the PR, and after approval run `/openspec-archive-change` as the last commit.
+- The final review is part of `/openspec-apply-change`. Ask me before pushing, open the PR, and after approval run `/openspec-archive-change` as the last commit.

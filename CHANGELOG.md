@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.7.0 (2026-12-23)
+
+A clear owner for every step, and fixes from the first real `/aidd:setup`. (0.6.1 was never released; its changes are here.)
+
+**OpenSpec and Superpowers together**
+
+- `CLAUDE.md` names who leads each step, and marks every skill of both tools as used, replaced or not used. `scripts/check.py` fails when a new version of either brings a skill that isn't assigned.
+- **Decide or ask:** agents settle technical details, and ask about anything users would notice, scope, security or data. Before, Superpowers told them to decide and OpenSpec to ask. Their own decisions are recorded in `design.md` and the pull request.
+- **One final review,** `/aidd:review-pr`, done by a fresh agent. Superpowers' reviews after each task stay.
+- `tasks.md` has a heading per task, so Superpowers' subagent scripts can read it.
+- A plan that turns out wrong is changed with `/openspec-update-change`, after approval.
+- AIDD's own finish replaces Superpowers' (which offers a local merge). Separate worktrees are only for parallel work.
+- Binding build rules moved from the preset to `CLAUDE.md`, because OpenSpec treats preset guidance as optional advice.
+- Tier 3 features, and features with open design choices, start with `/openspec-explore`, where Superpowers' brainstorming leads. `/openspec-propose` stops when no design was approved.
+
+**Installation and updates**
+
+- Rules and plugin come from the same release: `setup` and `update` pin the preset to the plugin's release commit instead of the newest one.
+- `setup`, `update` and `doctor` notice when the plugin itself is outdated, and so does the start-up line (looked up at most once a day, in the background; `AIDD_NO_UPDATE_CHECK=1` switches it off).
+- `node-web`: agents can't read Cloudflare's `.dev.vars` files.
+- On GitHub, the pull request template goes where GitHub uses it.
+
 ## 0.6.0 (2026-12-22)
 
 - **One-command installers** for Windows (`install.ps1`) and macOS/Linux (`install.sh`). Running them again updates.

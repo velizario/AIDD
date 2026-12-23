@@ -1,6 +1,6 @@
 ---
 name: update
-description: Update this repository's AIDD files to the installed plugin version. Refreshes the managed files (CLAUDE.md, ci/, PR template), merges settings, and optionally moves the OpenSpec preset to its latest commit, on a branch for review.
+description: Update this repository's AIDD files to the installed plugin version. Refreshes the managed files (CLAUDE.md, ci/, PR template), merges settings, and pins the OpenSpec preset to the same release, on a branch for review.
 disable-model-invocation: true
 ---
 
@@ -11,12 +11,12 @@ The templates are in `../setup/templates/` relative to this SKILL.md.
 ## 1. Compare versions
 
 1. Read `.aidd.json` in the repo (version, profile and review mode; no review mode means `local`). If it is missing, stop and suggest `/aidd:setup`.
-2. Read the plugin version from `../../.claude-plugin/plugin.json`. If the repo is already on it, say so and stop unless I ask to re-apply.
+2. Read the plugin version from `../../.claude-plugin/plugin.json`. Compare it with the newest release (`git ls-remote --tags https://github.com/velizario/AIDD.git "aidd--v*"`); if the plugin is older, ask me to run the AIDD installer and restart Claude Code first. If the repo is already on it, say so and stop unless I ask to re-apply.
 3. The working tree must be clean. Create the branch `chore/aidd-update-<version>`.
 
 ## 2. Refresh managed files
 
-Managed files belong to AIDD and are replaced with the template version: `CLAUDE.md`, `ci/review-prompt.md`, `docs/pull-request-template.md`, and in review mode `ci` also `ci/claude-pr-review.sh`.
+Managed files belong to AIDD and are replaced with the template version: `CLAUDE.md`, `ci/review-prompt.md`, `docs/pull-request-template.md`, on GitHub `.github/pull_request_template.md`, and in review mode `ci` also `ci/claude-pr-review.sh`.
 
 For each, show the difference. If the repo copy contains local edits that the template doesn't have, point them out: they belong in `AGENTS.md` instead. Then replace the file.
 
@@ -32,7 +32,9 @@ Check the CI pipeline files against the profile's template for this host (`bitbu
 
 ## 5. OpenSpec
 
-Ask whether to move the preset to its latest commit with `openspec preset update`. If yes, run it, then `openspec update` to refresh OpenSpec's own skills, and `openspec validate --all --strict`.
+**Pin the rules to the plugin's release.** OpenSpec always links the newest commit, which may belong to another version than your plugin. Look up the release commit with `git ls-remote <repo URL> "refs/tags/aidd--v<plugin version>*"`: use the hash on the line ending in `^{}`, or the only line if there is just one. Set it as `sha` under `presets` in `openspec/config.yaml`, all 40 characters. If the tag doesn't exist, keep the linked commit and tell me that the rules are not pinned to a release. Then run `openspec update` to refresh OpenSpec's own skills. Do not use `openspec preset update`: it moves to the newest commit instead of the release.
+
+If the preset is linked from a local folder (`path`), leave it and say so.
 
 ## 6. Always validate
 
