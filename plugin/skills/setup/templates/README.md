@@ -6,7 +6,7 @@
 
 | File | Managed? |
 |---|---|
-| `CLAUDE.md`: which work path and which tool owns each phase (OpenSpec, Superpowers, AIDD skills) | Managed: replaced on update |
+| `CLAUDE.md`: which path, who owns each step, how to build, when to ask, and independent mode | Managed: replaced on update |
 | `constitution.md`: the team's principles, from the overlay if there is one | Written once, then owned by the team |
 | `ci/review-prompt.md`: the review checklist | Managed |
 | `ci/claude-pr-review.sh`, `github/claude-review.yml`: Claude review in the pipeline | Managed, review mode `ci` only |

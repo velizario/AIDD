@@ -30,8 +30,9 @@ Then show **one plan** and wait for my approval of it as a whole:
 1. Profile, host, default branch, and the branch you will work on: `chore/aidd-setup` from the default branch (in a new project, stay on `chore/new-project`).
 2. **Readiness:** what you found for each of the three blockers: builds with one command, tests run on every PR, known test status. If one isn't met, recommend stopping and fixing it first. Continue only if the person responsible for the repo explicitly accepts the gap; record that in the PR. In a new project, a passing verify command is enough, because this setup adds the tests on every PR.
 3. **Review mode:** `local` unless I choose `ci`. In `local`, developers run `/aidd:review-pr` with their own Claude login; no Claude runs in the pipeline. `ci` reviews every PR in the pipeline and needs a Claude credential stored as a secret.
-4. **Organisation overlay:** none unless I give a folder. It may hold `constitution.md`, `openspec-context.yaml`, `CODEOWNERS` and `AGENTS-extra.md`, which win over the templates.
-5. Files to create, files to merge, and scripts that will always ask first.
+4. **Mode:** `guided` unless I choose `independent`. In `independent`, the agent goes from an approved plan to an open pull request without stopping, and decides open details itself; `CLAUDE.md` has the limits. Recommend `guided` when several people share the repo or its tests are weak.
+5. **Organisation overlay:** none unless I give a folder. It may hold `constitution.md`, `openspec-context.yaml`, `CODEOWNERS` and `AGENTS-extra.md`, which win over the templates.
+6. Files to create, files to merge, and scripts that will always ask first.
 
 ## 2. Write the files
 
@@ -55,7 +56,7 @@ Never overwrite an existing file silently: for files that already exist, show th
 | GitHub: `.github/workflows/claude-review.yml` | `core/github/claude-review.yml` | Review mode `ci` only. |
 | `<module>/AGENTS.md`, `<module>/CLAUDE.md` | `profiles/java-maven-multimodule/module-template/` | java-maven-multimodule only, one pair per module listed in the root `pom.xml`. |
 
-Copy `profiles/java-single/extras/` only if I ask for ArchUnit.
+Copy `profiles/java-single/extras/` only if I ask for ArchUnit; `/aidd:architecture boundaries` sets up such a check later.
 
 ## 3. Set up OpenSpec
 
@@ -76,7 +77,7 @@ Run the verify command from `AGENTS.md` once and report the result; in a multi-m
 
 ## 5. Record and hand over
 
-1. Write `.aidd.json` at the repo root: `{ "version": "<plugin version from plugin.json>", "profile": "<profile>", "review": "local" or "ci" }`.
+1. Write `.aidd.json` at the repo root: `{ "version": "<plugin version from plugin.json>", "profile": "<profile>", "review": "local" or "ci", "mode": "guided" or "independent" }`.
 2. Commit as `chore: install AIDD <version> (<profile>)`.
 3. Summarise: files created, files merged, TODOs left, and that this PR is **Tier 3** (it changes `.claude/`, pipelines and code owners). Ask me before pushing.
 4. **Branch protection.** On GitHub, if `gh` is installed and signed in, offer to switch it on after the first pipeline run, so the check names exist. Show the exact settings first: pull request required, the AIDD checks must pass, no force pushes, and one approval if more than one person works on the repo. Apply them only with my explicit approval. Private repos on some plans don't support this; say so if it fails. On other hosts, or without `gh`, list the steps for me.

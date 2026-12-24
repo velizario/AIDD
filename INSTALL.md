@@ -13,13 +13,13 @@ You need Claude Code (signed in), Git (on Windows: Git for Windows) and Node 22.
 **Windows (PowerShell)**
 
 ```
-irm https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.7.1/install.ps1 | iex
+irm https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.9.0/install.ps1 | iex
 ```
 
 **macOS and Linux**
 
 ```
-curl -fsSL https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.7.1/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.9.0/install.sh | bash
 ```
 
 It installs OpenSpec in the version AIDD needs and turns its usage statistics off, adds the AIDD and pinned Superpowers plugins, offers to remove a second copy of Superpowers, and shows what passed. It changes nothing else. Then **restart Claude Code**.

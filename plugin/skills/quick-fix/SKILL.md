@@ -17,7 +17,7 @@ Read the ticket (with the issue tracker tool if available; otherwise ask me to p
 
 ## 2. Find the root cause
 
-Invoke **superpowers:systematic-debugging** with the Skill tool: reproduce the bug, trace it to its root cause, and don't propose a fix until you have one. If you can't reproduce it, stop and tell me what you tried and what you need (logs, a monitoring link, test data).
+Invoke **superpowers:systematic-debugging** with the Skill tool. Before looking for the cause, build **one fast command that shows this bug**: a test, a request or a small script that fails with the symptom from the ticket, not with a similar one. Run it and show the output. If the bug comes and goes, repeat the command until it fails often enough to judge a fix. Then trace the root cause, and don't propose a fix until you have it. If you can't reproduce it, stop and tell me what you tried and what you need (logs, a monitoring link, test data).
 
 ## 3. Write the light spec
 
@@ -34,7 +34,7 @@ Wait for my OK.
 Invoke **superpowers:test-driven-development** with the Skill tool. The new test must run and fail because of the bug, not because of a compile error or a broken test setup.
 
 1. Make sure you're on a branch `bugfix/<TICKET>-<short-name>`, not `main`/`master`. Without a ticket, use `NOKEY` in its place. Branch from the default branch (`main`), not from another unmerged change.
-2. Write a test that reproduces the bug. Run it and confirm it fails for the right reason.
+2. Turn the command from step 2 into a test, or write one if it can't become one. Run it and confirm it fails for the right reason.
 3. Make the smallest change that makes it pass, following existing patterns.
 4. Run the verify command from `AGENTS.md` and fix every failure. If a failure also exists on a clean checkout of `main` (compare by test name), don't fix it here: list it in the PR description instead. Never weaken, skip or delete an existing test.
 5. Commit as `<TICKET>: <what changed>` (`NOKEY:` without a ticket).

@@ -21,7 +21,7 @@ When unsure between bug and feature, use feature. The paths stop and point to an
 6. **Check:** the full verify command and `/aidd:review-pr`, done by a fresh agent, then the pipeline.
 7. **Approve:** people review by [risk tier](risk-tiers.md): the spec change first, then the decisions the agent made itself, then the code.
 8. **Archive and merge:** `/openspec-archive-change` as the last commit, so the specs on the main branch always match the code.
-9. **Learn:** if the agent went wrong, change a rule, a test or a template, not just the code.
+9. **Learn:** after a Tier 3 change, or one that annoyed you, run `/aidd:retro`. It proposes at most three improvements to checks and instructions; you choose.
 
 ## Which tool does what
 
@@ -31,6 +31,19 @@ When unsure between bug and feature, use feature. The paths stop and point to an
 | **Superpowers** | The working method inside a step | Brainstorming, test first, debugging, a fresh agent and a review per task |
 | **AIDD** | The moves between steps | Which path, approvals, final review, pull request |
 
-The exact rules are in each repo's `CLAUDE.md`, which also says what happens to every skill of both tools.
+The exact rules are in each repo's `CLAUDE.md`.
 
-Run `/aidd:health` once a month, and before planning larger work.
+## Guided or independent
+
+`mode` in `.aidd.json` says how much the agent does alone. Change it with a pull request.
+
+| | `guided` (default) | `independent` |
+|---|---|---|
+| After you approve the plan | Asks about open details, and before pushing | Works until the pull request is open |
+| Details users notice that the spec leaves open | Asks | Decides, and lists them under **Please check** |
+| Security, personal data, stored data, new dependencies, changes to the plan | Asks | Asks |
+| Approving the plan and the pull request, merging | A person | A person |
+
+Independent mode moves your attention from the middle to the ends: read the plan and **Please check** carefully.
+
+Run `/aidd:health` once a month, and before planning larger work. Run `/aidd:architecture` after every few features.

@@ -22,6 +22,7 @@ Expected versions are in `../../versions.json`, and the plugin's own version in 
 | Check | How | Fix |
 |---|---|---|
 | Versions match | `.aidd.json` against the plugin version | Repo older: `/aidd:update`. Plugin older: run the installer |
+| Mode | `mode` in `.aidd.json` is `guided` or `independent` (missing means `guided`). In `independent`, `git push` is not in `ask`, or the agent still stops there | Correct it, or remove that rule if I want no question |
 | Folder trusted | `echo $OPENSPEC_TELEMETRY $SUPERPOWERS_DISABLE_TELEMETRY` prints `0 1` | Restart Claude Code here and accept the trust prompt |
 | Settings | `.claude/settings.json` is valid JSON, enables both plugins, and points at the marketplace the plugin came from | `/aidd:update` |
 | Deploy scripts | No `allow` rule covers a script that deploys, publishes, migrates or deletes | Move it to `ask` |

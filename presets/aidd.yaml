@@ -26,12 +26,14 @@ rules:
     - If the change also needs work in another repo (for example the admin frontend), say so under Impact. The repo that owns the contract (usually the backend) holds the full change; the other repo's change covers only its own part, names the owning change and the ticket key, and does not restate the contract.
   specs:
     - Describe behaviour visible at the service boundary (REST, messages, stored data, metrics and alerts), not internal classes.
+    - Use the words in docs/glossary.md, if it exists. Add project terms that were settled while exploring, each with one sentence and the words to avoid; create the file with the first one. No general or technical terms.
     - In a baseline change, describe what the code does today, not what it should do. Leave out behaviour that looks wrong and list it in the proposal under "Left out of the spec".
     - Where they apply, include scenarios for invalid input, duplicate messages and downstream failures.
     - For every form or flow with several steps in a user interface, say what happens on Back, reload, a lost connection, sending twice and leaving halfway, or why a case does not apply. Skip this rule when the change has no user interface.
   design:
     - Name the existing classes and patterns the change builds on, and follow them unless an ADR in docs/adr says otherwise.
     - If approaches were compared while exploring, list them with what each trades off, which one the user chose and why. Mark choices the user did not make as proposed.
+    - Propose an ADR only for a decision that is hard to reverse, would surprise a later reader and had real alternatives, or where constitution.md asks for one.
     - Plan tests only with test frameworks and libraries the repo already has (see Testing rules in AGENTS.md). A new test dependency is a decision for the user, listed as an open question.
     - For message handling, state how idempotency, retries and dead-lettering work.
     - For Tier 3 changes, include a rollback plan.
@@ -76,7 +78,7 @@ lifecycle:
     verify-and-review:
       title: Verify the build and review the change
       instructions: |
-        Invoke superpowers:verification-before-completion with the Skill tool. Run the verify command from AGENTS.md and fix every failure that is not already on main, and show the result rather than describing it. List failures that also exist on main as blocked. Record the decisions made while building as CLAUDE.md says and commit them. Then invoke the aidd:review-pr skill with the Skill tool against the target branch; it is the only final review. Fix blocking findings test first, run the verify command again and have only the fixes reviewed once more. Then report what is left, the suggested risk tier and the decisions you made, and ask before pushing.
+        Invoke superpowers:verification-before-completion with the Skill tool. Run the verify command from AGENTS.md and fix every failure that is not already on main, and show the result rather than describing it. List failures that also exist on main as blocked. Record the decisions made while building as CLAUDE.md says and commit them. Then invoke the aidd:review-pr skill with the Skill tool against the target branch; it is the only final review. Fix blocking findings test first, run the verify command again and have only the fixes reviewed once more. Then report what is left, the suggested risk tier and the decisions you made, and ask before pushing (in independent mode, push and open the pull request).
   triggers:
     - on: change.create.before
       action: read-ticket

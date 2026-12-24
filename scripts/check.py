@@ -90,8 +90,18 @@ for d in sorted((TEMPLATES / "profiles").iterdir()):
         if d.name not in text(doc): fail(f"{rel(doc)} does not mention profile {d.name}")
 
 print("Every skill of both libraries has an owner")
-claude_md = text(TEMPLATES / "core/CLAUDE.md")
-assigned = claude_md.split("### Skills", 1)[-1]
+assigned = text(TEMPLATES / "core/CLAUDE.md")
+# Read in every session, so it may not grow unnoticed.
+if len(assigned.split()) > 1300: fail(f"core/CLAUDE.md has {len(assigned.split())} words; the limit is 1300")
+# Skills that are no part of any path, with the reason. CLAUDE.md must name every other one.
+UNUSED = {
+    "superpowers:using-superpowers": "loaded by its own start-up hook; CLAUDE.md answers it",
+    "superpowers:dispatching-parallel-agents": "building goes through subagent-driven-development",
+    "superpowers:writing-skills": "for people who write skills",
+    "superpowers:diagnosing-superpowers": "for reporting problems with Superpowers",
+    "openspec": "router for questions about OpenSpec",
+    "openspec-sync-specs": "done as part of archiving",
+}
 source = market["superpowers"]["source"]
 sp = Path(tempfile.mkdtemp())
 run(["git", "init", "-q"], sp)
@@ -100,8 +110,9 @@ code, out = run(["git", "fetch", "-q", "--depth", "1", url, source["sha"]], sp)
 if code or run(["git", "checkout", "-q", "FETCH_HEAD"], sp)[0]: fail(f"can't fetch Superpowers {source['sha'][:7]}: {out.strip()[-200:]}")
 else:
     theirs = {p.parent.name for p in sp.glob("skills/*/SKILL.md")}
-    listed = set(re.findall(r"`superpowers:([a-z-]+)`", assigned))
-    for s in sorted(theirs - listed): fail(f"CLAUDE.md does not say what happens with superpowers:{s}")
+    listed = set(re.findall(r"superpowers:([a-z-]+[a-z])", assigned)) | {s.split(":")[1] for s in UNUSED if ":" in s}
+    for s in sorted(theirs - listed): fail(f"CLAUDE.md and UNUSED don't say what happens with superpowers:{s}")
+    for s in sorted({s.split(":")[1] for s in UNUSED if ":" in s} - theirs): fail(f"UNUSED: Superpowers has no skill {s}")
     for p in [*files(".md", ".yaml")]:
         if p.name == "CHANGELOG.md": continue
         for s in sorted(set(re.findall(r"superpowers:([a-z][a-z-]*[a-z])", text(p))) - theirs): fail(f"{rel(p)}: Superpowers has no skill {s}")
@@ -134,7 +145,7 @@ else:
         code, out = run(args, tmp)
         if code: fail(f"{' '.join(args[:3])}: {out.strip()[-300:]}")
     for p in sorted(tmp.glob(".claude/skills/*/SKILL.md")):
-        if f"`{p.parent.name}`" not in assigned: fail(f"CLAUDE.md does not say what happens with {p.parent.name}")
+        if f"/{p.parent.name}" not in assigned and p.parent.name not in UNUSED: fail(f"CLAUDE.md and UNUSED don't say what happens with {p.parent.name}")
     if not list(tmp.glob(".claude/skills/openspec*/SKILL.md")): fail("OpenSpec installed no skills to check")
     config = tmp / "openspec/config.yaml"
     base = text(config) if config.exists() else ""

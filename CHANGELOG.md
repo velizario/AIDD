@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.9.0 (2026-12-25)
+
+- `/aidd:architecture`: finds where the code's structure makes changes slow or risky, and proposes at most three improvements with evidence. `/aidd:architecture boundaries` sets up an automatic check of which parts may use each other (dependency-cruiser or ArchUnit), tolerating known violations and proving that new ones fail.
+- **Independent mode** (`"mode": "independent"` in `.aidd.json`, default `guided`): from an approved plan to an open pull request without stopping. Details that users notice are listed under "Please check". Security, personal data, stored data, new dependencies and changes to the plan are still asked; people still approve the plan and the pull request.
+- **`CLAUDE.md` is a fifth shorter**, with the same rules and independent mode added. A check keeps it under 1,300 words.
+- Tier 3 changes are built with a fresh agent and a review per task, whatever the number of tasks.
+
+Prepared as 0.8.0, which was never released on its own:
+
+- `/aidd:retro`: looks back at a finished change (decided too late, found too late, done again, waiting, overdone, rules, safety) and proposes at most three improvements. It prefers an automatic check over a new rule, and changes nothing without approval.
+- `/aidd:quick-fix`: first one fast command that shows the bug, then the search for its cause.
+- **Exploring:** once the approach is chosen, the agent asks about every decision that is still open, in rounds, each with a recommendation, until nothing is silently assumed.
+- **Terms** settled while exploring go into a short `docs/glossary.md`, and specs use them.
+- **ADRs** only for decisions that are hard to reverse, surprising later and had real alternatives.
+- `/aidd:update` leaves an `ask` list that a repo emptied on purpose empty.
+
+The first five ideas come from [mattpocock/skills](https://github.com/mattpocock/skills) (`retro`, `diagnosing-bugs`, `grilling`, `domain-modeling`), written anew for AIDD.
+
 ## 0.7.1 (2026-12-23)
 
 Less waiting while building, and fewer gaps in specs, from measuring a real change.

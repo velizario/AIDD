@@ -22,7 +22,7 @@ For each, show the difference. If the repo copy contains local edits that the te
 
 ## 3. Merge settings
 
-Merge `profiles/<profile>/settings.json` into `.claude/settings.json`: update our `extraKnownMarketplaces`, `enabledPlugins` and `env`, add new permission rules, and keep every rule the repo added itself. Show the result.
+Merge `profiles/<profile>/settings.json` into `.claude/settings.json`: update our `extraKnownMarketplaces`, `enabledPlugins` and `env`, add new permission rules, and keep every rule the repo added itself. An empty `ask` list is a choice: leave it empty. Show the result.
 
 Check the CI pipeline files against the profile's template for this host (`bitbucket-pipelines.yml` or `github-checks.yml`), especially the OpenSpec version, which must equal `openspec` in `../../versions.json`. Propose the changes; don't rewrite the repo's own steps.
 
@@ -42,4 +42,4 @@ Run `openspec validate --all --strict` and create and delete a throwaway change 
 
 ## 7. Finish
 
-Update `.aidd.json` to the new version, commit as `chore: update AIDD to <version>`, summarise what changed, and ask me before pushing. Changes to `CLAUDE.md`, settings or the pipeline make it a **Tier 3** PR.
+Update the version in `.aidd.json` and keep its other values. If it has no `mode`, add `"mode": "guided"` and tell me what `independent` would change. Commit as `chore: update AIDD to <version>`, summarise what changed, and ask me before pushing. Changes to `CLAUDE.md`, settings or the pipeline make it a **Tier 3** PR.
