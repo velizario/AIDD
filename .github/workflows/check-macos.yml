@@ -1,0 +1,31 @@
+name: Check on macOS
+# Separate from check.yml, so that a missing Mac at GitHub doesn't mark a good release as failed.
+# "Cancelled" after about 15 minutes without any steps means that no Mac was free: run it again later.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 7 * * 1"
+  push:
+    branches: [main]
+    paths: [install.sh, plugin/hooks/version-notice.sh, plugin/versions.json]
+  pull_request:
+    paths: [install.sh, plugin/hooks/version-notice.sh, plugin/versions.json]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-latest
+    env:
+      AIDD_SOURCE: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Install, then check, then install again
+        run: bash install.sh --yes && bash install.sh --check && bash install.sh --yes
+      - name: Version notice
+        run: |
+          mkdir repo-old && echo '{ "version": "0.1.0", "profile": "node-web" }' > repo-old/.aidd.json
+          CLAUDE_PROJECT_DIR="$PWD/repo-old" CLAUDE_PLUGIN_ROOT="$PWD/plugin" bash plugin/hooks/version-notice.sh | grep "/aidd:update"
