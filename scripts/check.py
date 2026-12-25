@@ -62,6 +62,7 @@ if f"## {plugin} " not in text(ROOT / "CHANGELOG.md"): fail(f"CHANGELOG.md has n
 
 print("Skills")
 names = {p.parent.name for p in SKILLS.glob("*/SKILL.md")}
+styles = {p.stem for p in (ROOT / "plugin/output-styles").glob("*.md")}
 for name in sorted(names):
     front = yaml.safe_load(text(SKILLS / name / "SKILL.md").split("---")[1])
     if front.get("name") != name: fail(f"skill {name}: front matter name is {front.get('name')}")
@@ -69,7 +70,7 @@ for name in sorted(names):
     if f"/aidd:{name}" not in text(ROOT / "plugin/README.md"): fail(f"plugin/README.md does not list /aidd:{name}")
 for p in files(".md", ".yaml", ".yml", ".sh", ".ps1"):
     for used in set(re.findall(r"(?<![\w-])/?aidd:([a-z][a-z-]*[a-z])", text(p))):
-        if used not in names: fail(f"{rel(p)}: refers to missing skill aidd:{used}")
+        if used not in names | styles: fail(f"{rel(p)}: refers to missing skill or output style aidd:{used}")
 
 print("Permissions")
 for p in TEMPLATES.glob("profiles/*/settings.json"):
@@ -123,6 +124,12 @@ else:
     brief = text(sp / "work/brief.md") if (sp / "work/brief.md").exists() else ""
     if code or "1.2 Second" not in brief or "1.1 First" in brief: fail(f"Superpowers can't read our task format: {out.strip()[-200:]}")
 shutil.rmtree(sp, ignore_errors=True)
+
+print("The short output style is complete")
+style = text(ROOT / "plugin/output-styles/short.md")
+if "keep-coding-instructions: true" not in style: fail("output-styles/short.md must keep the coding instructions")
+if "force-for-plugin" in style: fail("output-styles/short.md must stay a choice")
+if '"aidd:short"' not in text(ROOT / "plugin/skills/output/SKILL.md"): fail("/aidd:output doesn't set the style aidd:short")
 
 print("Links between documents")
 for p in files(".md"):

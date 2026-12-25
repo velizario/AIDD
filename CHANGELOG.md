@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0 (2026-12-25)
+
+- `/aidd:output short`: shows only results, questions, decisions and problems. It combines a shorter writing style with Claude Code's quieter view, which hides tool calls, file changes and thinking. `/aidd:output normal` switches back. A personal setting for each repo; the work itself doesn't change.
+
 ## 0.9.1 (2026-12-25)
 
 Faster building, from measuring ten features of a real project.

@@ -23,6 +23,7 @@ Local review:               /aidd:review-pr
 Monthly check of a repo:    /aidd:health
 After a larger change:      /aidd:retro
 Structure of the code:      /aidd:architecture
+Show less on screen:        /aidd:output short
 Check the installation:     /aidd:doctor
 ```
 
@@ -33,13 +34,13 @@ Without a ticket, use `NOKEY`.
 Windows (PowerShell):
 
 ```
-irm https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.9.1/install.ps1 | iex
+irm https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.10.0/install.ps1 | iex
 ```
 
 macOS and Linux:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.9.1/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/velizario/AIDD/aidd--v0.10.0/install.sh | bash
 ```
 
 Then restart Claude Code and run `/aidd:setup` in a repo, or `/aidd:new-project` in an empty one. Details, reading the script first and the manual way: **[INSTALL.md](INSTALL.md)**.
