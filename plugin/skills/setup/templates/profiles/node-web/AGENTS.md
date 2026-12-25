@@ -18,6 +18,7 @@ npm ci                                # install exactly what the lockfile says
 npm run verify                        # VERIFY COMMAND: lint, type check, tests, build
 npm test -- <file>                    # one test file
 # TODO, if there are browser tests: the command for one file with a short time limit, used while it is expected to fail
+# TODO: mark every suite that takes minutes with "slow"; agents run those once, after the last task
 npm run dev                           # run locally
 openspec validate --all --strict      # check specs and in-progress changes
 ```

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.1 (2026-12-25)
+
+Faster building, from measuring ten features of a real project.
+
+- **Tasks are thin slices** through every layer, each something a user or caller can try, instead of one layer after another.
+- **Tests run less often:** slow suites once, after the last task. A run on unchanged code isn't repeated, also not one a subagent made. After fixes from the final review, only the tests concerned; the pipeline runs everything again.
+- **Each scenario is tested once,** at the lowest level that can show it.
+- **`## Test budget`** in a repo's `AGENTS.md` can set how much to test and run there.
+- **Tier 3 alone no longer means a fresh agent per task** (added in 0.9.0): builds with subagents took about twice as long for the same amount of code. They stay for 8 or more tasks and for refactors.
+- **Independent mode** updates an old assertion that the approved spec clearly contradicts, and lists it under "Please check", instead of waiting.
+
 ## 0.9.0 (2026-12-25)
 
 - `/aidd:architecture`: finds where the code's structure makes changes slow or risky, and proposes at most three improvements with evidence. `/aidd:architecture boundaries` sets up an automatic check of which parts may use each other (dependency-cruiser or ArchUnit), tolerating known violations and proving that new ones fail.

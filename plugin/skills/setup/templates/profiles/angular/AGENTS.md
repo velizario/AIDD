@@ -22,6 +22,7 @@ npm ci                                                        # install exactly 
 npx ng lint && npx ng test --watch=false --browsers=ChromeHeadless && npx ng build   # VERIFY COMMAND
 npx ng test --watch=false --browsers=ChromeHeadless           # unit tests only
 # TODO: the command for one test file, and for browser tests one with a short time limit, used while it is expected to fail
+# TODO: mark every suite that takes minutes with "slow"; agents run those once, after the last task
 openspec validate --all --strict                              # check specs and in-progress changes
 ```
 

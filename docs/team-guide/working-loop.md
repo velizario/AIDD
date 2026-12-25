@@ -40,7 +40,7 @@ The exact rules are in each repo's `CLAUDE.md`.
 | | `guided` (default) | `independent` |
 |---|---|---|
 | After you approve the plan | Asks about open details, and before pushing | Works until the pull request is open |
-| Details users notice that the spec leaves open | Asks | Decides, and lists them under **Please check** |
+| Details users notice that the spec leaves open, and old tests that the approved spec contradicts | Asks | Decides, and lists them under **Please check** |
 | Security, personal data, stored data, new dependencies, changes to the plan | Asks | Asks |
 | Approving the plan and the pull request, merging | A person | A person |
 

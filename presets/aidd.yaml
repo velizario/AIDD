@@ -40,6 +40,8 @@ rules:
   tasks:
     - 'Put a heading above every tracked task, with the same number and a short name: "### Task 1.1: Store the new details", then the checkbox line "- [ ] 1.1 ...". One checkbox per heading. OpenSpec tracks the checkbox; the subagent skill reads the heading.'
     - Each implementation task first adds a failing test for the scenario it covers, and names that scenario. The test must run and fail because the behaviour is missing, by a failed assertion or by an exception the missing behaviour causes. A compile error or a broken test setup is not a valid failure (add the minimum signatures first so it compiles). A test that already passes is not a failing-test task and is named as what it is (for example a regression check).
+    - Cut tasks as thin slices that each deliver something a user or caller can try, through every layer they need, starting with the smallest complete path. Use a task for one layer only when no slice can work without it.
+    - Test each scenario once, at the lowest level that can show it. Use a browser or end-to-end test only for what needs one, not to repeat what a faster test already proves.
     - End every task with an explicit commit step that names the commit message, starting with the ticket key or NOKEY.
     - In baseline and refactor changes, tests pin today's behaviour and must pass before any production change.
     - Put each behaviour and its test in the same task, including validation and error handling, so no task needs production code whose test comes in a later task. For example, rejecting an unknown filter value belongs in the task that first parses the filter, not in a later one.
@@ -78,7 +80,7 @@ lifecycle:
     verify-and-review:
       title: Verify the build and review the change
       instructions: |
-        Invoke superpowers:verification-before-completion with the Skill tool. Run the verify command from AGENTS.md and fix every failure that is not already on main, and show the result rather than describing it. List failures that also exist on main as blocked. Record the decisions made while building as CLAUDE.md says and commit them. Then invoke the aidd:review-pr skill with the Skill tool against the target branch; it is the only final review. Fix blocking findings test first, run the verify command again and have only the fixes reviewed once more. Then report what is left, the suggested risk tier and the decisions you made, and ask before pushing (in independent mode, push and open the pull request).
+        Invoke superpowers:verification-before-completion with the Skill tool. Run the verify command from AGENTS.md and fix every failure that is not already on main, and show the result rather than describing it. List failures that also exist on main as blocked. Record the decisions made while building as CLAUDE.md says and commit them. Then invoke the aidd:review-pr skill with the Skill tool against the target branch; it is the only final review. Fix blocking findings test first, run the tests concerned with the linter and type check, and have only the fixes reviewed once more; the pull request's pipeline runs everything again. Then report what is left, the suggested risk tier and the decisions you made, and ask before pushing (in independent mode, push and open the pull request).
   triggers:
     - on: change.create.before
       action: read-ticket
