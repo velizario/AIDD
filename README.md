@@ -69,13 +69,9 @@ plugin/versions.json              the OpenSpec and Superpowers versions everythi
 docs/team-guide/                  how a team works with AIDD
 install.ps1, install.sh           machine installers
 scripts/check.py                  checks of this repo, also run by its pipeline
+RELEASING.md                      how to release a version and update to it
 ```
 
 ## Releasing
 
-1. Bump `version` in `plugin/.claude-plugin/plugin.json`, the version in the install command in `INSTALL.md` and `README.md`, and add a `CHANGELOG.md` entry.
-2. `python scripts/check.py` passes (needs PyYAML, Claude Code and OpenSpec). The pipeline runs it on every push, and tests both installers on Linux and Windows.
-3. One change goes through propose and apply in a test repo. The checks can't tell whether an agent follows the rules.
-4. When the pipeline is green: `claude plugin tag ./plugin --push`. The install command uses this tag.
-
-Changing the OpenSpec or Superpowers version: change `plugin/versions.json`, then fix what `scripts/check.py` reports.
+Claude Code prepares a release, then asks whether it should carry out the steps or you will, following **[RELEASING.md](RELEASING.md)**.

@@ -55,7 +55,7 @@ for name, key in (("install.sh", r'{}_VERSION="([^"]+)"'), ("install.ps1", r"\$(
     for tool in ("openspec", "superpowers"):
         m = re.search(key.format(tool.upper() if name.endswith("sh") else tool), text(ROOT / name))
         if not m or m.group(1) != versions[tool]: fail(f"{name}: {tool} version differs from versions.json")
-for name in ("README.md", "INSTALL.md"):
+for name in ("README.md", "INSTALL.md", "RELEASING.md"):
     tags = set(re.findall(r"aidd--v([\d.]+\d)", text(ROOT / name)))
     if tags != {plugin}: fail(f"{name}: install command uses {tags or 'no tag'}, plugin is {plugin}")
 if f"## {plugin} " not in text(ROOT / "CHANGELOG.md"): fail(f"CHANGELOG.md has no entry for {plugin}")
